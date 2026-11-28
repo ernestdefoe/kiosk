@@ -121,7 +121,8 @@ export interface StoreMeta {
   owned: number[];
   /** product id => the order number of a bank transfer on the way for it */
   pending?: Record<string, string>;
-  providers: { key: string; mode: string; recurring: boolean }[];
+  /** anyCurrency: it can take the forum's own currency (only a bank transfer can). */
+  providers: { key: string; mode: string; recurring: boolean; anyCurrency?: boolean }[];
   termsUrl: string | null;
 }
 

@@ -1,6 +1,7 @@
 import app from 'flarum/forum/app';
 import { checkout, goTo } from '../../common/api';
 import type { CheckoutOptions, Price, Product, StoreMeta } from '../../common/api';
+import { customCurrency } from '../../common/money';
 
 /**
  * Buy a price: sign in first if needed, ask the terms and the provider only
@@ -13,8 +14,10 @@ export function buy(product: Product, price: Price, meta: StoreMeta, options: Ch
     return null;
   }
 
-  // Only the providers that can take this price: crypto can't renew a subscription.
-  const usable = { ...meta, providers: meta.providers.filter((p) => price.kind !== 'recurring' || p.recurring) };
+  // Only the providers that can take this price: crypto can't renew a subscription,
+  // and only a bank transfer takes the forum's own currency.
+  const custom = customCurrency()?.code === price.currency;
+  const usable = { ...meta, providers: meta.providers.filter((p) => (price.kind !== 'recurring' || p.recurring) && (!custom || p.anyCurrency)) };
 
   if (!usable.providers.length) {
     app.alerts.show({ type: 'error' }, app.translator.trans('ernestdefoe-kiosk.forum.errors.provider_unavailable'));

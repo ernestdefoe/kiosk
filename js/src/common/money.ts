@@ -5,8 +5,51 @@ import type { Kind, Interval } from './api';
 
 const ZERO_DECIMAL = ['JPY', 'HUF', 'TWD', 'KRW', 'CLP', 'VND', 'ISK', 'UGX', 'XAF', 'XOF'];
 
-/** 1999, "USD" → "$19.99" in the reader's locale. */
+/** The forum's own currency (Service\Currency), or null when the admin set none. */
+export interface CustomCurrency {
+  code: string;
+  symbol: string;
+  name: string;
+  decimals: number;
+  after: boolean;
+  space: boolean;
+}
+
+export const customCurrency = (): CustomCurrency | null => app.forum.attribute<CustomCurrency | null>('kioskCustomCurrency') || null;
+
+const isCustom = (currency: string) => customCurrency()?.code === currency;
+
+/** Decimal places: the custom currency's own, 0 for yen and the like, else 2. */
+export function decimals(currency: string): number {
+  const custom = customCurrency();
+  if (custom && custom.code === currency) return custom.decimals;
+  return ZERO_DECIMAL.includes(currency) ? 0 : 2;
+}
+
+/** Minor units → the amount a person types ("12.50"). */
+export const toAmount = (minor: number, currency: string): string => String(minor / 10 ** decimals(currency));
+
+/** What a person typed ("12.5") → minor units. */
+export const toMinor = (amount: string, currency: string): number => Math.round(parseFloat(amount || '0') * 10 ** decimals(currency));
+
+/**
+ * The custom currency the way the admin set it: "₼ 1,234.50" or "1,234.50₼".
+ * 🚨 Same rule as Service\Currency::format (',' thousands, '.' decimals), so
+ * an email says what the page said.
+ */
+export function customMoney(cents: number, custom: CustomCurrency): string {
+  const [whole, fraction] = (cents / 10 ** custom.decimals).toFixed(custom.decimals).split('.');
+  const number = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (fraction ? '.' + fraction : '');
+  const gap = custom.space ? ' ' : '';
+
+  return custom.after ? number + gap + custom.symbol : custom.symbol + gap + number;
+}
+
+/** 1999, "USD" → "$19.99" in the reader's locale; the custom currency as the admin set it. */
 export function money(cents: number, currency: string): string {
+  const custom = customCurrency();
+  if (custom && isCustom(currency)) return customMoney(cents, custom);
+
   const decimals = ZERO_DECIMAL.includes(currency) ? 0 : 2;
   const value = decimals ? cents / 100 : cents;
 
@@ -49,7 +92,7 @@ export function date(iso: string | null | undefined): string {
   return isNaN(d.getTime()) ? '' : d.toLocaleDateString(app.translator.getLocale() || undefined, { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
-/** Every currency Kiosk takes (Money::CURRENCIES). */
+/** Every real currency Kiosk takes (Money::CURRENCIES). */
 export const CURRENCIES = [
   'USD',
   'EUR',
@@ -75,3 +118,9 @@ export const CURRENCIES = [
   'THB',
   'MYR',
 ];
+
+/** What a price may be in: the real currencies, and the forum's own when it has one. */
+export function currencies(): string[] {
+  const custom = customCurrency();
+  return custom ? [...CURRENCIES, custom.code] : CURRENCIES;
+}

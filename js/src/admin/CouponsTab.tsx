@@ -9,7 +9,7 @@ import { date, money } from '../common/money';
 import type { Product } from '../common/api';
 import * as api from './api';
 import type { Coupon } from './api';
-import { CURRENCIES } from './ProductModal';
+import { currencies as allCurrencies } from '../common/money';
 
 export interface CouponsTabAttrs extends ComponentAttrs {
   products: Product[] | null;
@@ -32,7 +32,7 @@ export default class CouponsTab extends Component<CouponsTabAttrs> {
   view() {
     const products = this.attrs.products || [];
     const currencies: Record<string, string> = {};
-    CURRENCIES.forEach((c) => (currencies[c] = c));
+    allCurrencies().forEach((c) => (currencies[c] = c));
     const productOptions: Record<string, string> = { '': extractText(t('admin.coupons.all_products')) };
     products.forEach((p) => (productOptions[String(p.id)] = p.name));
     const f = this.form;

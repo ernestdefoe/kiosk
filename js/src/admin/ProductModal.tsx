@@ -7,12 +7,10 @@ import Icon from 'flarum/common/components/Icon';
 import extractText from 'flarum/common/utils/extractText';
 import type Mithril from 'mithril';
 import { t } from '../common/t';
-import { priceLabel, CURRENCIES } from '../common/money';
+import { priceLabel, currencies as allCurrencies, toAmount, toMinor } from '../common/money';
 import type { Kind, Interval, Product } from '../common/api';
 import { saveProduct, searchUnlocks } from './api';
 import type { UnlockType } from './api';
-
-export { CURRENCIES };
 
 interface PriceRow {
   id?: number;
@@ -87,7 +85,7 @@ export default class ProductModal extends FormModal<ProductModalAttrs> {
       ? p.prices.map((x) => ({
           id: x.id,
           kind: x.kind,
-          amount: String(x.amountCents / (['JPY', 'HUF', 'TWD'].includes(x.currency) ? 1 : 100)),
+          amount: toAmount(x.amountCents, x.currency),
           currency: x.currency,
           interval: x.interval || 'month',
           intervalCount: x.intervalCount,
@@ -386,8 +384,8 @@ export default class ProductModal extends FormModal<ProductModalAttrs> {
     const intervals: Record<string, string> = {};
     ['day', 'week', 'month', 'year'].forEach((k) => (intervals[k] = extractText(t('admin.product.interval.' + k))));
     const currencies: Record<string, string> = {};
-    CURRENCIES.forEach((c) => (currencies[c] = c));
-    const cents = Math.round(parseFloat(p.amount || '0') * (['JPY', 'HUF', 'TWD'].includes(p.currency) ? 1 : 100));
+    allCurrencies().forEach((c) => (currencies[c] = c));
+    const cents = toMinor(p.amount, p.currency);
 
     return (
       <div className="KioskPriceRow">

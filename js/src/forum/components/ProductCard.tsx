@@ -6,7 +6,7 @@ import LinkButton from 'flarum/common/components/LinkButton';
 import classList from 'flarum/common/utils/classList';
 import type Mithril from 'mithril';
 import { t } from '../../common/t';
-import { money, priceLabel } from '../../common/money';
+import { money, priceLabel, toAmount } from '../../common/money';
 import { checkCoupon } from '../../common/api';
 import type { CheckoutOptions, Price, Product, StoreMeta } from '../../common/api';
 import { buy } from './buy';
@@ -143,9 +143,9 @@ export default class ProductCard extends Component<ProductCardAttrs> {
                 className="FormControl"
                 type="number"
                 inputmode="decimal"
-                min={this.selected.amountCents / 100}
+                min={Number(toAmount(this.selected.amountCents, this.selected.currency))}
                 step="0.01"
-                placeholder={String(this.selected.amountCents / 100)}
+                placeholder={toAmount(this.selected.amountCents, this.selected.currency)}
                 value={this.amount}
                 oninput={(e: InputEvent) => (this.amount = (e.target as HTMLInputElement).value)}
               />
@@ -308,7 +308,7 @@ export default class ProductCard extends Component<ProductCardAttrs> {
         disabled={!this.selected}
         onclick={() => {
           const options: CheckoutOptions = {};
-          if (this.selected?.kind === 'custom') options.amount = this.amount || String(this.selected.amountCents / 100);
+          if (this.selected?.kind === 'custom') options.amount = this.amount || toAmount(this.selected.amountCents, this.selected.currency);
           if (this.attrs.context) options.context = this.attrs.context;
           if (this.extra === 'coupon' && this.coupon.trim()) options.coupon = this.coupon.trim();
           if (this.extra === 'gift' && this.giftTo.trim()) options.giftTo = this.giftTo.trim().replace(/^@/, '');

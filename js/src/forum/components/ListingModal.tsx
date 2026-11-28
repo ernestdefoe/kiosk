@@ -6,7 +6,7 @@ import Icon from 'flarum/common/components/Icon';
 import extractText from 'flarum/common/utils/extractText';
 import type Mithril from 'mithril';
 import { t } from '../../common/t';
-import { CURRENCIES } from '../../common/money';
+import { currencies, toAmount } from '../../common/money';
 import { selling } from '../../common/api';
 import type { Interval, Listing, OwnItem, Selling } from '../../common/api';
 
@@ -52,7 +52,7 @@ export default class ListingModal extends FormModal<ListingModalAttrs> {
       .filter((p) => p.kind === 'one_off' || p.kind === 'recurring')
       .map((p) => ({
         id: p.id,
-        amount: String(p.amountCents / 100),
+        amount: toAmount(p.amountCents, p.currency),
         currency: p.currency,
         kind: p.kind as PriceRow['kind'],
         interval: (p.interval || 'month') as Interval,
@@ -183,7 +183,7 @@ export default class ListingModal extends FormModal<ListingModalAttrs> {
                 value={p.currency}
                 onchange={(e: Event) => (p.currency = (e.target as HTMLSelectElement).value)}
               >
-                {CURRENCIES.map((c) => (
+                {currencies().map((c) => (
                   <option value={c}>{c}</option>
                 ))}
               </select>

@@ -8,7 +8,7 @@ import extractText from 'flarum/common/utils/extractText';
 import classList from 'flarum/common/utils/classList';
 import type Mithril from 'mithril';
 import { t } from '../common/t';
-import { date, money, priceLabel } from '../common/money';
+import { date, money, priceLabel, CURRENCIES, customCurrency, customMoney } from '../common/money';
 import type { Product, Purchase } from '../common/api';
 import * as api from './api';
 import type { Overview, PayPalStatus, StripeStatus, WebhookRow } from './api';
@@ -512,8 +512,15 @@ export default class KioskPage extends ExtensionPage {
   // ─── Payments ────────────────────────────────────────────────────────────
 
   paymentsTab(): Mithril.Children {
+    const custom = customCurrency();
+
     return (
       <div className="KioskProviders">
+        {custom ? (
+          <p className="KioskNote KioskProviders-customNote">
+            {t('admin.payments.custom_currency_note', { currency: custom.name ? `${custom.name} (${custom.code})` : custom.code })}
+          </p>
+        ) : null}
         {this.paypalCard()}
         {this.stripeCard()}
         <CryptoCards status={{ btcpay: this.overview!.btcpay, nowpayments: this.overview!.nowpayments }} onchange={() => this.loadOverview()} />
@@ -897,9 +904,12 @@ export default class KioskPage extends ExtensionPage {
 
   settingsTab(): Mithril.Children {
     const currencies: Record<string, string> = {};
-    ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'JPY', 'MXN', 'BRL', 'SGD', 'HKD'].forEach(
-      (c) => (currencies[c] = c)
-    );
+    CURRENCIES.forEach((c) => (currencies[c] = c));
+    // The custom currency as typed (it is checked on save): new prices can use it at once.
+    const code = String(this.setting('ernestdefoe-kiosk.custom_currency_code')() || '')
+      .trim()
+      .toUpperCase();
+    if (/^[A-Z]{3}$/.test(code) && !CURRENCIES.includes(code)) currencies[code] = code;
 
     return (
       <div className="Form KioskSettings">
@@ -911,6 +921,7 @@ export default class KioskPage extends ExtensionPage {
           label: t('admin.settings.currency'),
           help: t('admin.settings.currency_help'),
         })}
+        {this.customCurrencySettings(code)}
         {this.buildSettingComponent({
           setting: 'ernestdefoe-kiosk.grace_days',
           type: 'number',
@@ -934,6 +945,57 @@ export default class KioskPage extends ExtensionPage {
         })}
         {this.submitButton()}
       </div>
+    );
+  }
+
+  /** The forum's own currency (Service\\Currency): what it is called and looks like, with a live example. */
+  customCurrencySettings(code: string): Mithril.Children {
+    const key = (k: string) => 'ernestdefoe-kiosk.custom_currency_' + k;
+    const value = (k: string) => this.setting(key(k))();
+    const symbol = String(value('symbol') || '').trim() || code;
+    const places = Math.max(0, Math.min(4, Number(value('decimals')) || 0));
+
+    return (
+      <fieldset className="KioskCustomCurrency">
+        <legend>{t('admin.settings.custom_currency')}</legend>
+        <div className="helpText">{t('admin.settings.custom_currency_help')}</div>
+        {this.buildSettingComponent({
+          setting: key('code'),
+          type: 'text',
+          label: t('admin.settings.custom_code'),
+          help: t('admin.settings.custom_code_help'),
+          placeholder: 'XCU',
+        })}
+        {this.buildSettingComponent({ setting: key('symbol'), type: 'text', label: t('admin.settings.custom_symbol'), placeholder: '₼' })}
+        {this.buildSettingComponent({
+          setting: key('name'),
+          type: 'text',
+          label: t('admin.settings.custom_name'),
+          help: t('admin.settings.custom_name_help'),
+        })}
+        {this.buildSettingComponent({ setting: key('decimals'), type: 'number', min: 0, max: 4, label: t('admin.settings.custom_decimals') })}
+        {this.buildSettingComponent({
+          setting: key('position'),
+          type: 'select',
+          options: { before: extractText(t('admin.settings.custom_before')), after: extractText(t('admin.settings.custom_after')) },
+          label: t('admin.settings.custom_position'),
+        })}
+        {this.buildSettingComponent({ setting: key('space'), type: 'boolean', label: t('admin.settings.custom_space') })}
+        {/^[A-Z]{3}$/.test(code) && !CURRENCIES.includes(code) ? (
+          <p className="KioskCustomCurrency-example">
+            {t('admin.settings.custom_example', {
+              example: customMoney(Math.round(1234.5 * 10 ** places), {
+                code,
+                symbol,
+                name: '',
+                decimals: places,
+                after: value('position') === 'after',
+                space: !!value('space') && value('space') !== '0',
+              }),
+            })}
+          </p>
+        ) : null}
+      </fieldset>
     );
   }
 
