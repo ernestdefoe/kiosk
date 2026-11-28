@@ -785,6 +785,13 @@ code.KioskTransfers-reference {
 // The custom currency's settings, with a live example of a price.
 .KioskCustomCurrency {
   margin: 0 0 24px;
+  // A fieldset doesn't get the form's own gap between fields.
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  > .helpText {
+    margin: 0;
+  }
   .KioskCustomCurrency-example {
     color: var(--text-color);
     font-weight: 600;
