@@ -136,6 +136,16 @@ class CustomCurrencyTest extends KioskTestCase
 
         $this->assertSame('1.234.567,50 ₼', $money->format(123456750, 'XCU'));
         $this->assertSame(123456750, $money->toMinor('1234567.5', 'XCU'), 'Amounts are still typed with a point');
+        $this->assertSame('12.50 EUR', $money->format(1250, 'EUR'), 'Real currencies stay as they are');
+    }
+
+    #[Test]
+    public function four_decimals_with_period_thousands_and_comma_decimals(): void
+    {
+        $this->custom(4, 'before', true, 'dot', 'comma');
+        $this->api('GET', '', self::BUYER);
+
+        $this->assertSame('₼ 1.234,5000', $this->app()->getContainer()->make(Currency::class)->format(12345000, 'XCU'));
     }
 
     #[Test]
