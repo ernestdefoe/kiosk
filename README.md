@@ -132,6 +132,10 @@ For buyers who pay from their own bank, by mobile or internet banking. In Kiosk 
 
 Your account details are shown only to the buyer of an order (and to admins), never to anyone else. One-time and set-time prices only: a transfer can't renew by itself. Sellers can be paid by bank transfer too, into their own account, and mark their own orders paid on their Selling page. To refund a transfer, send the money back from your bank, then press **Refund** on the purchase.
 
+#### A custom currency
+
+For a community that prices in its own currency or unit: in Kiosk → **Settings** → **Custom currency**, enter a three-letter **code** (stored with prices and orders, such as `XCU`), the **symbol** (any text, such as ₼ or ﷼), an optional **name**, the **decimal places** (0 to 4), whether the symbol goes **before or after** the amount, and whether there's a **space** between them. The page shows an example as you type. The code then appears in every currency list: products, coupons and members' listings. Prices in it look the way you set everywhere: the store, checkout, the order page, My purchases and the emails. PayPal, Stripe and crypto only take real currencies, so prices in a custom currency can only be paid by **bank transfer**. Leave the code blank to turn it off.
+
 ## Ads
 
 Run your own ads on the forum from the **Ads** tab, and let members pay to remove them.
