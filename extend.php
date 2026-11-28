@@ -67,6 +67,10 @@ return [
             // The "Selling" link in the store and on the profile: a member allowed to sell.
             Schema\Boolean::make('kioskCanSell')
                 ->get(fn ($forum, \Flarum\Api\Context $context) => resolve(\Ernestdefoe\Kiosk\Seller\Sellers::class)->maySell($context->getActor())),
+            // The forum's own currency, for js/src/common/money.ts (null when none): one small object.
+            Schema\Arr::make('kioskCustomCurrency')
+                ->nullable()
+                ->get(fn () => resolve(\Ernestdefoe\Kiosk\Service\Currency::class)->custom()),
             Schema\Arr::make('kioskAds')
                 ->get(fn ($forum, Context $context) => resolve(\Ernestdefoe\Kiosk\Service\Ads::class)->forActor($context->getActor())),
             Schema\Str::make('kioskAdFreeProduct')
@@ -240,6 +244,7 @@ return [
         ->beforeSending(\Ernestdefoe\Kiosk\Listener\WithholdPaidPosts::class),
 
     (new Extend\Event())->listen(Deserializing::class, HideSecrets::class),
+    (new Extend\Event())->listen(\Flarum\Settings\Event\Saving::class, \Ernestdefoe\Kiosk\Listener\ValidateCustomCurrency::class),
 
     (new Extend\Console())
         ->command(SweepCommand::class)
@@ -253,6 +258,13 @@ return [
 
     (new Extend\Settings())
         ->default('ernestdefoe-kiosk.grace_days', 3)
+        // The forum's own currency (blank code: off). See Service\Currency.
+        ->default('ernestdefoe-kiosk.custom_currency_code', '')
+        ->default('ernestdefoe-kiosk.custom_currency_symbol', '')
+        ->default('ernestdefoe-kiosk.custom_currency_name', '')
+        ->default('ernestdefoe-kiosk.custom_currency_decimals', 2)
+        ->default('ernestdefoe-kiosk.custom_currency_position', 'before')
+        ->default('ernestdefoe-kiosk.custom_currency_space', false)
         // Bank transfer (never sent to the forum: the details reach only an order's buyer).
         ->default('ernestdefoe-kiosk.bank_enabled', false)
         ->default('ernestdefoe-kiosk.bank_reference', '{number}')

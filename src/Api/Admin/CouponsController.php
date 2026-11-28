@@ -5,7 +5,6 @@ namespace Ernestdefoe\Kiosk\Api\Admin;
 use Carbon\Carbon;
 use Ernestdefoe\Kiosk\Api\Concerns;
 use Ernestdefoe\Kiosk\Model\Coupon;
-use Ernestdefoe\Kiosk\Model\Money;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -24,7 +23,7 @@ class CouponsController implements RequestHandlerInterface
 {
     use Concerns;
 
-    public function __construct(private TranslatorInterface $translator)
+    public function __construct(private TranslatorInterface $translator, private \Ernestdefoe\Kiosk\Service\Currency $money)
     {
     }
 
@@ -59,9 +58,9 @@ class CouponsController implements RequestHandlerInterface
             throw $this->invalid('code', 'coupon_taken');
         }
 
-        $value = $kind === Coupon::PERCENT ? (int) ($body['value'] ?? 0) : Money::toMinor($body['value'] ?? null, $currency);
+        $value = $kind === Coupon::PERCENT ? (int) ($body['value'] ?? 0) : $this->money->toMinor($body['value'] ?? null, $currency);
         if (! in_array($kind, [Coupon::PERCENT, Coupon::AMOUNT], true) || $value === null || $value < 1 || ($kind === Coupon::PERCENT && $value > 100)
-            || ($kind === Coupon::AMOUNT && ! in_array($currency, Money::CURRENCIES, true))) {
+            || ($kind === Coupon::AMOUNT && ! in_array($currency, $this->money->codes(), true))) {
             throw $this->invalid('value', 'coupon_value');
         }
 

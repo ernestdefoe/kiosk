@@ -83,7 +83,7 @@ class Sellers
         $out = [];
         foreach ($accounts as $account) {
             if ($bound = $this->providers->forAccount($account)) {
-                $out[] = ['key' => $account->provider, 'mode' => $account->mode, 'recurring' => $bound->supports(\Ernestdefoe\Kiosk\Model\Price::monthly())];
+                $out[] = ['key' => $account->provider, 'mode' => $account->mode, 'recurring' => $bound->supports(\Ernestdefoe\Kiosk\Model\Price::monthly()), 'anyCurrency' => $account->provider === \Ernestdefoe\Kiosk\Provider\Bank::KEY];
             }
         }
 

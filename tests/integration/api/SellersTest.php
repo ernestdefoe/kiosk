@@ -114,7 +114,7 @@ class SellersTest extends KioskTestCase
         $this->assertSame('Refunds within 14 days.', $this->json($this->api('POST', '/kiosk/selling/terms', self::SELLER, ['terms' => 'Refunds within 14 days.']))['data']['terms']);
         $card = $this->json($this->api('GET', '/kiosk/store', self::BUYER))['data'][0];
         $this->assertSame('Refunds within 14 days.', $card['seller']['terms']);
-        $this->assertSame(['normal', [['key' => 'paypal', 'mode' => 'sandbox', 'recurring' => true]]], [$card['seller']['username'], $card['providers']]);
+        $this->assertSame(['normal', [['key' => 'paypal', 'mode' => 'sandbox', 'recurring' => true, 'anyCurrency' => false]]], [$card['seller']['username'], $card['providers']]);
 
         // No forum coupons, and not your own listing.
         $this->assertSame(422, $this->api('POST', '/kiosk/checkout', self::BUYER, ['priceId' => $priceId, 'provider' => 'paypal', 'coupon' => 'X'])->getStatusCode());
@@ -328,7 +328,7 @@ class SellersTest extends KioskTestCase
         $listing = $this->listing(['prices' => [['kind' => 'one_off', 'amount' => '8.00', 'currency' => 'USD'], ['kind' => 'recurring', 'interval' => 'month', 'amount' => '2.00', 'currency' => 'USD']]]);
         $this->approve($listing['id']);
         $card = $this->json($this->api('GET', '/kiosk/store', self::BUYER))['data'][0];
-        $this->assertSame([['key' => 'paypal', 'mode' => 'sandbox', 'recurring' => false]], $card['providers']);
+        $this->assertSame([['key' => 'paypal', 'mode' => 'sandbox', 'recurring' => false, 'anyCurrency' => false]], $card['providers']);
 
         // A subscription can't go to an email payee.
         $this->assertSame(422, $this->api('POST', '/kiosk/checkout', self::BUYER, ['priceId' => $listing['prices'][1]['id'], 'provider' => 'paypal'])->getStatusCode());

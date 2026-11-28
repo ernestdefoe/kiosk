@@ -3,7 +3,6 @@
 namespace Ernestdefoe\Kiosk\Service;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Model\Money;
 use Ernestdefoe\Kiosk\Model\Price;
 use Ernestdefoe\Kiosk\Model\Product;
 use Ernestdefoe\Kiosk\Model\ProductUnlock;
@@ -34,6 +33,7 @@ class ProductSaver
         private TranslatorInterface $translator,
         private PaidTags $paidTags,
         private Gate $gate,
+        private Currency $currency,
     ) {
     }
 
@@ -214,9 +214,9 @@ class ProductSaver
             $price = (array) $price;
             $currency = strtoupper((string) Arr::get($price, 'currency', 'USD'));
             $kind = (string) Arr::get($price, 'kind');
-            $amount = Arr::has($price, 'amount') ? Money::toMinor(Arr::get($price, 'amount'), $currency) : (int) Arr::get($price, 'amountCents', 0);
+            $amount = Arr::has($price, 'amount') ? $this->currency->toMinor(Arr::get($price, 'amount'), $currency) : (int) Arr::get($price, 'amountCents', 0);
 
-            if (! in_array($currency, Money::CURRENCIES, true)) {
+            if (! in_array($currency, $this->currency->codes(), true)) {
                 throw $this->invalid('prices', 'currency');
             }
             if (! in_array($kind, Price::KINDS, true)) {

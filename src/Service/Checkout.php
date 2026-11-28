@@ -29,6 +29,7 @@ class Checkout
         private UrlGenerator $url,
         private TranslatorInterface $translator,
         private Locks $locks,
+        private Currency $currency,
     ) {
     }
 
@@ -111,7 +112,10 @@ class Checkout
             $provider = $account ? $this->providers->forAccount($account) : null;
         }
 
-        if (! $provider || ! $provider->isReady() || ! $provider->supports($price)) {
+        // The forum's own currency means nothing to PayPal, Stripe or a crypto
+        // processor: only a bank transfer can take it.
+        $knownOnlyHere = $this->currency->isCustom($price->currency) && $provider?->key() !== \Ernestdefoe\Kiosk\Provider\Bank::KEY;
+        if (! $provider || ! $provider->isReady() || ! $provider->supports($price) || $knownOnlyHere) {
             throw $this->error('provider_unavailable');
         }
 
@@ -146,7 +150,7 @@ class Checkout
         }
 
         if ($price->kind === Price::CUSTOM) {
-            $chosen = \Ernestdefoe\Kiosk\Model\Money::toMinor($options['amount'] ?? null, $price->currency);
+            $chosen = $this->currency->toMinor($options['amount'] ?? null, $price->currency);
             if ($chosen === null || $chosen < $price->amount_cents || $chosen > 100_000_000) {
                 throw $this->error('amount');
             }

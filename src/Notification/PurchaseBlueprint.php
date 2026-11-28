@@ -2,7 +2,6 @@
 
 namespace Ernestdefoe\Kiosk\Notification;
 
-use Ernestdefoe\Kiosk\Model\Money;
 use Ernestdefoe\Kiosk\Model\Purchase;
 use Flarum\Database\AbstractModel;
 use Flarum\Locale\TranslatorInterface;
@@ -79,7 +78,8 @@ class PurchaseBlueprint implements BlueprintInterface, AlertableInterface, Maila
             'params' => [
                 '{product}' => $p->product_name,
                 '{number}' => $p->number,
-                '{amount}' => Money::toDecimal($p->amount_cents, $p->currency).' '.$p->currency,
+                // resolve(): blueprints are built with `new` (see howToPay).
+                '{amount}' => resolve(\Ernestdefoe\Kiosk\Service\Currency::class)->format($p->amount_cents, $p->currency),
                 '{until}' => $p->period_end ? $p->period_end->toFormattedDateString() : '',
             ],
         ];

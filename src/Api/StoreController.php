@@ -86,7 +86,8 @@ class StoreController implements RequestHandlerInterface
                     ->pluck('number', 'product_id')
                     ->all(),
                 // `recurring`: whether it can take a subscription (crypto can't).
-                'providers' => array_map(fn ($p) => ['key' => $p->key(), 'mode' => $p->mode(), 'recurring' => $p->supports(Price::monthly())], $this->providers->ready()),
+                // `anyCurrency`: whether it can take the forum's own currency (only a bank transfer can).
+                'providers' => array_map(fn ($p) => ['key' => $p->key(), 'mode' => $p->mode(), 'recurring' => $p->supports(Price::monthly()), 'anyCurrency' => $p->key() === \Ernestdefoe\Kiosk\Provider\Bank::KEY], $this->providers->ready()),
                 'termsUrl' => $this->settings->get('ernestdefoe-kiosk.terms_url') ?: null,
             ],
         ]);
