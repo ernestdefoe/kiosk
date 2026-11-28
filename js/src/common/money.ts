@@ -13,11 +13,18 @@ export interface CustomCurrency {
   decimals: number;
   after: boolean;
   space: boolean;
+  /** The characters themselves (Service\Currency::THOUSANDS / DECIMAL). */
+  thousands: string;
+  decimal: string;
 }
 
 export const customCurrency = (): CustomCurrency | null => app.forum.attribute<CustomCurrency | null>('kioskCustomCurrency') || null;
 
 const isCustom = (currency: string) => customCurrency()?.code === currency;
+
+/** The separators an admin can choose (Service\Currency::THOUSANDS / DECIMAL): setting value => character. */
+export const THOUSANDS: Record<string, string> = { comma: ',', dot: '.', space: '\u00A0', apostrophe: "'", none: '' };
+export const DECIMAL: Record<string, string> = { dot: '.', comma: ',' };
 
 /** Decimal places: the custom currency's own, 0 for yen and the like, else 2. */
 export function decimals(currency: string): number {
@@ -33,13 +40,13 @@ export const toAmount = (minor: number, currency: string): string => String(mino
 export const toMinor = (amount: string, currency: string): number => Math.round(parseFloat(amount || '0') * 10 ** decimals(currency));
 
 /**
- * The custom currency the way the admin set it: "₼ 1,234.50" or "1,234.50₼".
- * 🚨 Same rule as Service\Currency::format (',' thousands, '.' decimals), so
- * an email says what the page said.
+ * The custom currency the way the admin set it: "₼ 1,234.50", "1.234,50 ₼"…
+ * 🚨 Same rule as Service\Currency::format (number_format with the admin's
+ * separators), so an email says what the page said.
  */
 export function customMoney(cents: number, custom: CustomCurrency): string {
   const [whole, fraction] = (cents / 10 ** custom.decimals).toFixed(custom.decimals).split('.');
-  const number = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (fraction ? '.' + fraction : '');
+  const number = whole.replace(/\B(?=(\d{3})+(?!\d))/g, custom.thousands) + (fraction ? custom.decimal + fraction : '');
   const gap = custom.space ? ' ' : '';
 
   return custom.after ? number + gap + custom.symbol : custom.symbol + gap + number;

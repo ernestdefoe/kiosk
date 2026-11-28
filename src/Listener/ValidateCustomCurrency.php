@@ -29,6 +29,14 @@ class ValidateCustomCurrency
             $event->settings[$key] = $code;
         }
 
+        // The two separators can't be the same mark, or 1,234,50 can't be read.
+        $thousands = (string) ($event->settings[Currency::PREFIX.'thousands'] ?? '');
+        $decimal = (string) ($event->settings[Currency::PREFIX.'decimal'] ?? '');
+        if (($thousands !== '' && ! isset(Currency::THOUSANDS[$thousands])) || ($decimal !== '' && ! isset(Currency::DECIMAL[$decimal]))
+            || ($thousands !== '' && $thousands === $decimal)) {
+            throw new ValidationException(['customCurrency' => $this->translator->trans('ernestdefoe-kiosk.admin.errors.custom_currency_separators')]);
+        }
+
         $decimals = Currency::PREFIX.'decimals';
         if (array_key_exists($decimals, $event->settings)) {
             $event->settings[$decimals] = (string) max(0, min(4, (int) $event->settings[$decimals]));

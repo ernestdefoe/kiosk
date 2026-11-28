@@ -8,7 +8,7 @@ import extractText from 'flarum/common/utils/extractText';
 import classList from 'flarum/common/utils/classList';
 import type Mithril from 'mithril';
 import { t } from '../common/t';
-import { date, money, priceLabel, CURRENCIES, customCurrency, customMoney } from '../common/money';
+import { date, money, priceLabel, CURRENCIES, customCurrency, customMoney, THOUSANDS, DECIMAL } from '../common/money';
 import type { Product, Purchase } from '../common/api';
 import * as api from './api';
 import type { Overview, PayPalStatus, StripeStatus, WebhookRow } from './api';
@@ -981,6 +981,18 @@ export default class KioskPage extends ExtensionPage {
           label: t('admin.settings.custom_position'),
         })}
         {this.buildSettingComponent({ setting: key('space'), type: 'boolean', label: t('admin.settings.custom_space') })}
+        {this.buildSettingComponent({
+          setting: key('thousands'),
+          type: 'select',
+          options: Object.fromEntries(Object.keys(THOUSANDS).map((k) => [k, extractText(t('admin.settings.sep_' + k))])),
+          label: t('admin.settings.custom_thousands'),
+        })}
+        {this.buildSettingComponent({
+          setting: key('decimal'),
+          type: 'select',
+          options: Object.fromEntries(Object.keys(DECIMAL).map((k) => [k, extractText(t('admin.settings.dec_' + k))])),
+          label: t('admin.settings.custom_decimal'),
+        })}
         {/^[A-Z]{3}$/.test(code) && !CURRENCIES.includes(code) ? (
           <p className="KioskCustomCurrency-example">
             {t('admin.settings.custom_example', {
@@ -991,6 +1003,8 @@ export default class KioskPage extends ExtensionPage {
                 decimals: places,
                 after: value('position') === 'after',
                 space: !!value('space') && value('space') !== '0',
+                thousands: THOUSANDS[String(value('thousands'))] ?? ',',
+                decimal: DECIMAL[String(value('decimal'))] ?? '.',
               }),
             })}
           </p>

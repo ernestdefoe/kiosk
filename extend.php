@@ -265,6 +265,8 @@ return [
         ->default('ernestdefoe-kiosk.custom_currency_decimals', 2)
         ->default('ernestdefoe-kiosk.custom_currency_position', 'before')
         ->default('ernestdefoe-kiosk.custom_currency_space', false)
+        ->default('ernestdefoe-kiosk.custom_currency_thousands', 'comma')
+        ->default('ernestdefoe-kiosk.custom_currency_decimal', 'dot')
         // Bank transfer (never sent to the forum: the details reach only an order's buyer).
         ->default('ernestdefoe-kiosk.bank_enabled', false)
         ->default('ernestdefoe-kiosk.bank_reference', '{number}')

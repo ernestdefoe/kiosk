@@ -24,8 +24,10 @@ class CustomCurrencyTest extends KioskTestCase
         $this->setting('ernestdefoe-kiosk.bank_details', "Example Forum Ltd\nTest Bank\nIBAN XX00 TEST 0000 0000 0000");
     }
 
-    private function custom(int $decimals = 2, string $position = 'before', bool $space = true): void
+    private function custom(int $decimals = 2, string $position = 'before', bool $space = true, string $thousands = 'comma', string $decimal = 'dot'): void
     {
+        $this->setting(self::P.'thousands', $thousands);
+        $this->setting(self::P.'decimal', $decimal);
         $this->setting(self::P.'code', 'XCU');
         $this->setting(self::P.'symbol', '₼');
         $this->setting(self::P.'name', 'Credits');
@@ -49,6 +51,11 @@ class CustomCurrencyTest extends KioskTestCase
         $this->assertSame('XCU', $this->db()->table('settings')->where('key', self::P.'code')->value('value'));
         $this->assertSame('4', $this->db()->table('settings')->where('key', self::P.'decimals')->value('value'));
         $this->assertSame(204, $this->saveSettings([self::P.'code' => '']), 'Blank turns it off');
+
+        // The separators: one of the offered marks each, and never the same one.
+        $this->assertSame(422, $this->saveSettings([self::P.'thousands' => 'comma', self::P.'decimal' => 'comma']));
+        $this->assertSame(422, $this->saveSettings([self::P.'thousands' => 'semicolon', self::P.'decimal' => 'dot']));
+        $this->assertSame(204, $this->saveSettings([self::P.'thousands' => 'dot', self::P.'decimal' => 'comma']));
     }
 
     #[Test]
@@ -65,7 +72,7 @@ class CustomCurrencyTest extends KioskTestCase
     {
         $this->custom();
         $this->assertSame(
-            ['code' => 'XCU', 'symbol' => '₼', 'name' => 'Credits', 'decimals' => 2, 'after' => false, 'space' => true],
+            ['code' => 'XCU', 'symbol' => '₼', 'name' => 'Credits', 'decimals' => 2, 'after' => false, 'space' => true, 'thousands' => ',', 'decimal' => '.'],
             $this->json($this->api('GET', '', self::BUYER))['data']['attributes']['kioskCustomCurrency']
         );
     }
@@ -118,5 +125,25 @@ class CustomCurrencyTest extends KioskTestCase
         $this->assertSame('1234.5000', $money->toDecimal(12345000, 'XCU'));
         $this->assertSame('12.50 EUR', $money->format(1250, 'EUR'));
         $this->assertSame('1250 JPY', $money->format(1250, 'JPY'));
+    }
+
+    #[Test]
+    public function it_uses_the_separators_the_admin_chose(): void
+    {
+        $this->custom(2, 'after', true, 'dot', 'comma');
+        $this->api('GET', '', self::BUYER);
+        $money = $this->app()->getContainer()->make(Currency::class);
+
+        $this->assertSame('1.234.567,50 ₼', $money->format(123456750, 'XCU'));
+        $this->assertSame(123456750, $money->toMinor('1234567.5', 'XCU'), 'Amounts are still typed with a point');
+    }
+
+    #[Test]
+    public function a_space_as_thousands_separator_never_breaks_a_line(): void
+    {
+        $this->custom(0, 'before', false, 'space', 'dot');
+        $this->api('GET', '', self::BUYER);
+
+        $this->assertSame("₼1\u{00A0}234\u{00A0}567", $this->app()->getContainer()->make(Currency::class)->format(1234567, 'XCU'));
     }
 }

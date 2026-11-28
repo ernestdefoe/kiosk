@@ -674,6 +674,15 @@ ernestdefoe-kiosk:
       custom_before: Before the amount
       custom_after: After the amount
       custom_space: Space between the symbol and the amount
+      custom_thousands: Thousands separator
+      custom_decimal: Decimal separator
+      sep_comma: Comma (1,234)
+      sep_dot: Period (1.234)
+      sep_space: Space (1 234)
+      sep_apostrophe: Apostrophe (1'234)
+      sep_none: None (1234)
+      dec_dot: Period (0.50)
+      dec_comma: Comma (0,50)
       custom_example: "Prices look like this: {example}"
       grace_days: Grace days
       grace_days_help: How long a member keeps access after a renewal payment fails, while PayPal tries again.
@@ -685,6 +694,7 @@ ernestdefoe-kiosk:
     errors:
       name: Give the product a name (up to 150 characters).
       custom_currency_code: "The custom currency's code must be three letters, and not a currency Kiosk already offers."
+      custom_currency_separators: The thousands and decimal separators must be different.
       ad_name: Give the ad a name (up to 150 characters).
       ad_location: Choose where the ad goes.
       ad_kind: Choose a picture or code.

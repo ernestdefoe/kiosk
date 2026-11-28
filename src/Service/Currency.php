@@ -19,6 +19,10 @@ class Currency
 {
     public const PREFIX = 'ernestdefoe-kiosk.custom_currency_';
 
+    /** The separators an admin can choose: setting value => character. The space never breaks a line. */
+    public const THOUSANDS = ['comma' => ',', 'dot' => '.', 'space' => "\u{00A0}", 'apostrophe' => "'", 'none' => ''];
+    public const DECIMAL = ['dot' => '.', 'comma' => ','];
+
     public function __construct(private SettingsRepositoryInterface $settings)
     {
     }
@@ -29,7 +33,7 @@ class Currency
         return (bool) preg_match('/^[A-Z]{3}$/', $code) && ! in_array($code, Money::CURRENCIES, true);
     }
 
-    /** @return array{code: string, symbol: string, name: string, decimals: int, after: bool, space: bool}|null */
+    /** @return array{code: string, symbol: string, name: string, decimals: int, after: bool, space: bool, thousands: string, decimal: string}|null */
     public function custom(): ?array
     {
         // Read each time, no memo: the settings are already in memory, and a memo
@@ -43,6 +47,8 @@ class Currency
             'decimals' => max(0, min(4, (int) $this->settings->get(self::PREFIX.'decimals'))),
             'after' => $this->settings->get(self::PREFIX.'position') === 'after',
             'space' => (bool) $this->settings->get(self::PREFIX.'space'),
+            'thousands' => self::THOUSANDS[(string) $this->settings->get(self::PREFIX.'thousands')] ?? ',',
+            'decimal' => self::DECIMAL[(string) $this->settings->get(self::PREFIX.'decimal')] ?? '.',
         ] : null;
     }
 
@@ -83,8 +89,8 @@ class Currency
     }
 
     /**
-     * What a member reads: "₼ 1,234.50" or "1,234.50 ₼" for the custom currency
-     * (as the admin set it), "12.50 EUR" for a real one.
+     * What a member reads: "₼ 1,234.50", "1.234,50 ₼" and so on for the custom
+     * currency (as the admin set it), "12.50 EUR" for a real one.
      */
     public function format(int $minor, string $currency): string
     {
@@ -93,7 +99,7 @@ class Currency
         }
 
         $c = $this->custom();
-        $number = number_format($minor / 10 ** $c['decimals'], $c['decimals'], '.', ',');
+        $number = number_format($minor / 10 ** $c['decimals'], $c['decimals'], $c['decimal'], $c['thousands']);
         $gap = $c['space'] ? ' ' : '';
 
         return $c['after'] ? $number.$gap.$c['symbol'] : $c['symbol'].$gap.$number;
