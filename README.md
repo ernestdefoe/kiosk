@@ -134,7 +134,7 @@ Your account details are shown only to the buyer of an order (and to admins), ne
 
 #### A custom currency
 
-For a community that prices in its own currency or unit: in Kiosk → **Settings** → **Custom currency**, enter a three-letter **code** (stored with prices and orders, such as `XCU`), the **symbol** (any text, such as ₼ or ﷼), an optional **name**, the **decimal places** (0 to 4), whether the symbol goes **before or after** the amount, and whether there's a **space** between them. The page shows an example as you type. The code then appears in every currency list: products, coupons and members' listings. Prices in it look the way you set everywhere: the store, checkout, the order page, My purchases and the emails. PayPal, Stripe and crypto only take real currencies, so prices in a custom currency can only be paid by **bank transfer**. Leave the code blank to turn it off.
+For a community that prices in its own currency or unit: in Kiosk → **Settings** → **Custom currency**, enter a three-letter **code** (stored with prices and orders, such as `XCU`), the **symbol** (any text, such as ₼ or ﷼), an optional **name**, the **decimal places** (0 to 4), whether the symbol goes **before or after** the amount, whether there's a **space** between them, and the **thousands and decimal separators** (such as 1,234.50, 1.234,50 or 1 234.50). The page shows an example as you type. The code then appears in every currency list: products, coupons and members' listings. Prices in it look the way you set everywhere: the store, checkout, the order page, My purchases and the emails. PayPal, Stripe and crypto only take real currencies, so prices in a custom currency can only be paid by **bank transfer**. Leave the code blank to turn it off.
 
 ## Ads
 
