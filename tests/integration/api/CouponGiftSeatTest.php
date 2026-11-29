@@ -89,7 +89,7 @@ class CouponGiftSeatTest extends KioskTestCase
 
         $response = $this->api('POST', '/kiosk/coupons/check', self::BUYER, ['priceId' => $product['prices'][0]['id'], 'code' => 'REAL']);
         $this->assertSame(422, $response->getStatusCode());
-        $this->assertStringContainsString('too_many', (string) $response->getBody());
+        $this->assertSame($this->trans('errors.too_many'), $this->errorDetail($response));
     }
 
     #[Test]

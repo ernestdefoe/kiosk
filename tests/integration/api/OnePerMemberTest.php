@@ -54,13 +54,13 @@ class OnePerMemberTest extends KioskTestCase
 
         $again = $this->checkout($product);
         $this->assertSame(422, $again->getStatusCode());
-        $this->assertStringContainsString('errors.already_owned', (string) $again->getBody());
+        $this->assertSame($this->trans('errors.already_owned'), $this->errorDetail($again));
         $this->assertContains($product['id'], $this->json($this->api('GET', '/kiosk/store', self::BUYER))['meta']['owned']);
 
         // Nor can someone buy it for them; someone else still can buy it.
         $gift = $this->checkout($product, 'paypal', self::NORMAL, ['giftTo' => 'buyer']);
         $this->assertSame(422, $gift->getStatusCode());
-        $this->assertStringContainsString('errors.gift_already_owned', (string) $gift->getBody());
+        $this->assertSame($this->trans('errors.gift_already_owned'), $this->errorDetail($gift));
         $this->assertSame(200, $this->checkout($product, 'paypal', self::NORMAL)->getStatusCode());
     }
 
@@ -72,7 +72,7 @@ class OnePerMemberTest extends KioskTestCase
 
         $again = $this->checkout($product, 'paypal');
         $this->assertSame(422, $again->getStatusCode());
-        $this->assertStringContainsString('errors.payment_pending', (string) $again->getBody());
+        $this->assertSame($this->trans('errors.payment_pending'), $this->errorDetail($again));
         $this->assertSame([(string) $product['id'] => $number], $this->json($this->api('GET', '/kiosk/store', self::BUYER))['meta']['pending']);
 
         // Called off: it can be bought again.
@@ -109,7 +109,7 @@ class OnePerMemberTest extends KioskTestCase
 
         $second = $this->checkout($product, 'bank');
         $this->assertSame(422, $second->getStatusCode());
-        $this->assertStringContainsString('errors.busy', (string) $second->getBody());
+        $this->assertSame($this->trans('errors.busy'), $this->errorDetail($second));
         $this->assertSame(0, $this->db()->table('kiosk_purchases')->count());
 
         $lock->release();

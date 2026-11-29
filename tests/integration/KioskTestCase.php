@@ -102,6 +102,18 @@ abstract class KioskTestCase extends TestCase
     }
 
     /** @return array<string, mixed> */
+    /** A message as the forum renders it: the raw key on Flarum 2.0 (no strings loaded in tests), the English sentence on 2.x (default-language fallback). */
+    protected function trans(string $key, array $params = []): string
+    {
+        return $this->app()->getContainer()->make('translator')->trans('ernestdefoe-kiosk.forum.'.$key, $params);
+    }
+
+    /** The first error's message. */
+    protected function errorDetail(ResponseInterface $response): ?string
+    {
+        return $this->json($response)['errors'][0]['detail'] ?? null;
+    }
+
     protected function json(ResponseInterface $response): array
     {
         return (array) json_decode((string) $response->getBody(), true);

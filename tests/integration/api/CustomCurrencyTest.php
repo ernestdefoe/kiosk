@@ -102,7 +102,7 @@ class CustomCurrencyTest extends KioskTestCase
 
         $paypal = $this->api('POST', '/kiosk/checkout', self::BUYER, ['priceId' => $product['prices'][0]['id'], 'provider' => 'paypal']);
         $this->assertSame(422, $paypal->getStatusCode());
-        $this->assertStringContainsString('errors.provider_unavailable', (string) $paypal->getBody());
+        $this->assertSame($this->trans('errors.provider_unavailable'), $this->errorDetail($paypal));
         $this->assertSame([], $this->paypal->asked(), 'PayPal is never asked');
 
         $bank = $this->api('POST', '/kiosk/checkout', self::BUYER, ['priceId' => $product['prices'][0]['id'], 'provider' => 'bank']);
