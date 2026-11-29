@@ -2,8 +2,8 @@
 
 namespace Ernestdefoe\Kiosk\Console;
 
-use Ernestdefoe\Kiosk\Service\Sweeper;
 use Carbon\Carbon;
+use Ernestdefoe\Kiosk\Service\Sweeper;
 use Flarum\Console\AbstractCommand;
 use Flarum\Settings\SettingsRepositoryInterface;
 

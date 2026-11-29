@@ -14,7 +14,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * POST /kiosk/admin/stripe {key?, mode?, use?}
+ * POST /kiosk/admin/stripe {key?, mode?, use?}.
  *
  * One pasted secret key is the whole setup: its prefix says test or live,
  * and Connect checks it and makes the webhook. With no key, reconnects the

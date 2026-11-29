@@ -2,8 +2,8 @@
 
 namespace Ernestdefoe\Kiosk\Tests\integration\api;
 
-use Ernestdefoe\Kiosk\Notification\PurchaseBlueprint;
 use Ernestdefoe\Kiosk\Model\Purchase;
+use Ernestdefoe\Kiosk\Notification\PurchaseBlueprint;
 use Ernestdefoe\Kiosk\Service\Currency;
 use Ernestdefoe\Kiosk\Tests\integration\KioskTestCase;
 use PHPUnit\Framework\Attributes\Test;

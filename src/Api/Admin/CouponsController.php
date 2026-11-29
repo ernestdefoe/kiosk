@@ -17,7 +17,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 /**
  * GET    /kiosk/admin/coupons       — every code
  * POST   /kiosk/admin/coupons       — a new one
- * DELETE /kiosk/admin/coupons/{id}  — retire one (purchases keep the code they used)
+ * DELETE /kiosk/admin/coupons/{id}  — retire one (purchases keep the code they used).
  */
 class CouponsController implements RequestHandlerInterface
 {
@@ -65,6 +65,7 @@ class CouponsController implements RequestHandlerInterface
         }
 
         $expires = trim((string) ($body['expiresAt'] ?? ''));
+
         try {
             $expiresAt = $expires === '' ? null : Carbon::parse($expires)->endOfDay();
         } catch (\Throwable) {

@@ -59,7 +59,7 @@ class Sellers
     /**
      * The mode a member's account with this provider is in: the forum's when
      * the forum uses that provider itself, else live. (Only Stripe needs the
-     * forum's own account: it is the platform members' accounts hang off.)
+     * forum's own account: it is the platform members' accounts hang off.).
      */
     public function modeFor(string $provider): string
     {

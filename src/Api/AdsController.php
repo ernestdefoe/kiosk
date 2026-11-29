@@ -11,7 +11,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 
 /**
  * POST /kiosk/ads/seen        — {seen: {adId: count}}, sent in batches by the page
- * POST /kiosk/ads/{id}/click  — the page reports a click; the link itself goes straight to the advertiser
+ * POST /kiosk/ads/{id}/click  — the page reports a click; the link itself goes straight to the advertiser.
  *
  * Counts are a guide, not billing: each address may report 12 batches a
  * minute and one click per ad per 10 minutes, and only live ads count.

@@ -25,7 +25,7 @@ use Psr\Http\Server\RequestHandlerInterface;
  * POST   /kiosk/admin/ads           — a new one
  * PATCH  /kiosk/admin/ads/{id}      — change one
  * DELETE /kiosk/admin/ads/{id}      — delete one, its picture and its counts
- * POST   /kiosk/admin/ads/{id}/image — upload its picture (multipart, field "image")
+ * POST   /kiosk/admin/ads/{id}/image — upload its picture (multipart, field "image").
  */
 class AdsController implements RequestHandlerInterface
 {

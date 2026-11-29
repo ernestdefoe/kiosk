@@ -8,10 +8,10 @@ use Ernestdefoe\Kiosk\Model\Price;
 use Ernestdefoe\Kiosk\Model\Purchase;
 use Ernestdefoe\Kiosk\Provider\Providers;
 use Flarum\Foundation\ValidationException;
-use Illuminate\Contracts\Cache\Repository as Cache;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
+use Illuminate\Contracts\Cache\Repository as Cache;
 
 /**
  * Starting a purchase. Everything about what is charged comes from the price

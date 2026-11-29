@@ -2,14 +2,13 @@
 
 namespace Ernestdefoe\Kiosk\Provider;
 
-use Ernestdefoe\Kiosk\Seller\Account;
-use Ernestdefoe\Kiosk\Seller\PaysTo;
-use Ernestdefoe\Kiosk\Seller\SellerProvider;
-
 use Carbon\Carbon;
 use Ernestdefoe\Kiosk\Model\Payment;
 use Ernestdefoe\Kiosk\Model\Price;
 use Ernestdefoe\Kiosk\Model\Purchase;
+use Ernestdefoe\Kiosk\Seller\Account;
+use Ernestdefoe\Kiosk\Seller\PaysTo;
+use Ernestdefoe\Kiosk\Seller\SellerProvider;
 use Ernestdefoe\Kiosk\Service\Fulfilment;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;

@@ -3,7 +3,6 @@
 namespace Ernestdefoe\Kiosk\Api\Admin;
 
 use Ernestdefoe\Kiosk\Api\Concerns;
-use Ernestdefoe\Kiosk\Model\Payment;
 use Ernestdefoe\Kiosk\Model\Product;
 use Ernestdefoe\Kiosk\Model\Purchase;
 use Ernestdefoe\Kiosk\Provider\Providers;
@@ -22,7 +21,7 @@ use Psr\Http\Server\RequestHandlerInterface;
  * POST /kiosk/admin/purchases/{id}/cancel — stop renewing, keep the paid period
  * POST /kiosk/admin/purchases/{id}/end    — take access away now
  * POST /kiosk/admin/purchases/{id}/refund — give the money back and end it
- * POST /kiosk/admin/grants {user, productId, days} — give a product away
+ * POST /kiosk/admin/grants {user, productId, days} — give a product away.
  */
 class PurchasesController implements RequestHandlerInterface
 {

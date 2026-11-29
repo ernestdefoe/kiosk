@@ -165,5 +165,4 @@ class Gate
         return $this->tagsOf[$discussionId] ??= $this->db->table('discussion_tag')->where('discussion_id', $discussionId)
             ->pluck('tag_id')->map(fn ($v) => (int) $v)->all();
     }
-
 }

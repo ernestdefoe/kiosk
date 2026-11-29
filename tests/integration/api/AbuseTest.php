@@ -146,12 +146,34 @@ class AbuseTest extends KioskTestCase
         $this->app();
         $post = \Flarum\Post\Post::query()->find(1);
         $blueprint = new class($post) implements \Flarum\Notification\Blueprint\BlueprintInterface {
-            public function __construct(public \Flarum\Post\Post $post) {}
-            public function getFromUser(): ?\Flarum\User\User { return null; }
-            public function getSubject(): ?\Flarum\Database\AbstractModel { return $this->post->discussion; }
-            public function getData(): mixed { return []; }
-            public static function getType(): string { return 'test'; }
-            public static function getSubjectModel(): string { return \Flarum\Discussion\Discussion::class; }
+            public function __construct(public \Flarum\Post\Post $post)
+            {
+            }
+
+            public function getFromUser(): ?\Flarum\User\User
+            {
+                return null;
+            }
+
+            public function getSubject(): ?\Flarum\Database\AbstractModel
+            {
+                return $this->post->discussion;
+            }
+
+            public function getData(): mixed
+            {
+                return [];
+            }
+
+            public static function getType(): string
+            {
+                return 'test';
+            }
+
+            public static function getSubjectModel(): string
+            {
+                return \Flarum\Discussion\Discussion::class;
+            }
         };
         $withhold = $this->app()->getContainer()->make(\Ernestdefoe\Kiosk\Listener\WithholdPaidPosts::class);
         $staff = \Flarum\User\User::query()->find(self::STAFF);

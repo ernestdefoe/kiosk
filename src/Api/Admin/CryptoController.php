@@ -20,7 +20,7 @@ use Psr\Http\Server\RequestHandlerInterface;
  * POST /kiosk/admin/btcpay {url}            → BTCPay's authorize page to go to
  * POST /kiosk/btcpay/authorized?state=…      ← BTCPay posts the new key back
  * POST /kiosk/admin/nowpayments {apiKey, ipnSecret, sandbox}
- * POST /kiosk/admin/{btcpay|nowpayments}/disconnect
+ * POST /kiosk/admin/{btcpay|nowpayments}/disconnect.
  */
 class CryptoController implements RequestHandlerInterface
 {

@@ -12,7 +12,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * POST /kiosk/admin/paypal {mode, clientId?, secret?, use?}
+ * POST /kiosk/admin/paypal {mode, clientId?, secret?, use?}.
  *
  * Saves the keys for a mode, checks them with PayPal and creates the webhook,
  * in one click. `use: true` also switches the forum to that mode. A secret

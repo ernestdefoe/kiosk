@@ -2,8 +2,8 @@
 
 namespace Ernestdefoe\Kiosk\Api;
 
-use Ernestdefoe\Kiosk\Model\Price;
 use Carbon\Carbon;
+use Ernestdefoe\Kiosk\Model\Price;
 use Ernestdefoe\Kiosk\Model\Product;
 use Ernestdefoe\Kiosk\Model\Purchase;
 use Ernestdefoe\Kiosk\Provider\Providers;
