@@ -1,6 +1,7 @@
 import app from 'flarum/common/app';
 import extractText from 'flarum/common/utils/extractText';
 import { t } from './t';
+import { digits } from './astrolabe';
 import type { Kind, Interval } from './api';
 
 const ZERO_DECIMAL = ['JPY', 'HUF', 'TWD', 'KRW', 'CLP', 'VND', 'ISK', 'UGX', 'XAF', 'XOF'];
@@ -46,7 +47,8 @@ export const toMinor = (amount: string, currency: string): number => Math.round(
  */
 export function customMoney(cents: number, custom: CustomCurrency): string {
   const [whole, fraction] = (cents / 10 ** custom.decimals).toFixed(custom.decimals).split('.');
-  const number = whole.replace(/\B(?=(\d{3})+(?!\d))/g, custom.thousands) + (fraction ? custom.decimal + fraction : '');
+  // The admin's own separators, so the page says what the email says; only the digits follow Astrolabe.
+  const number = digits(whole.replace(/\B(?=(\d{3})+(?!\d))/g, custom.thousands) + (fraction ? custom.decimal + fraction : ''));
   const gap = custom.space ? ' ' : '';
 
   return custom.after ? number + gap + custom.symbol : custom.symbol + gap + number;
