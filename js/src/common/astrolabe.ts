@@ -9,7 +9,9 @@ interface AstrolabeApi {
 
 /** The digits of `text` in the page's digits ("3:05" → "۳:۰۵"); separators and everything else untouched. */
 export function digits(text: string): string {
-  const module = flarum.reg.checkModule('ernestdefoe-astrolabe', 'common/api') as { default?: AstrolabeApi } | false;
+  // Flarum's registry holds the module's default export itself (an object here); `false` without Astrolabe.
+  const module = flarum.reg.checkModule('ernestdefoe-astrolabe', 'common/api') as (AstrolabeApi & { default?: AstrolabeApi }) | false;
+  const api = module && (module.default || module);
 
-  return module && module.default ? module.default.number(text) : text;
+  return api && typeof api.number === 'function' ? api.number(text) : text;
 }
