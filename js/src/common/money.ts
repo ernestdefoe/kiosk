@@ -1,7 +1,7 @@
 import app from 'flarum/common/app';
 import extractText from 'flarum/common/utils/extractText';
 import { t } from './t';
-import { digits } from './astrolabe';
+import { digits, localAmount } from './astrolabe';
 import type { Kind, Interval } from './api';
 
 const ZERO_DECIMAL = ['JPY', 'HUF', 'TWD', 'KRW', 'CLP', 'VND', 'ISK', 'UGX', 'XAF', 'XOF'];
@@ -44,11 +44,18 @@ export const toMinor = (amount: string, currency: string): number => Math.round(
  * The custom currency the way the admin set it: "₼ 1,234.50", "1.234,50 ₼"…
  * 🚨 Same rule as Service\Currency::format (number_format with the admin's
  * separators), so an email says what the page said.
+ *
+ * With Astrolabe writing the page in other digits, the amount takes that language's own
+ * separators too (Latin "." and "," beside Persian digits read as other digits): the symbol, its
+ * side and the space stay as the admin set them. `local: false` keeps the admin's separators
+ * (the admin's own preview of them).
  */
-export function customMoney(cents: number, custom: CustomCurrency): string {
-  const [whole, fraction] = (cents / 10 ** custom.decimals).toFixed(custom.decimals).split('.');
-  // The admin's own separators, so the page says what the email says; only the digits follow Astrolabe.
-  const number = digits(whole.replace(/\B(?=(\d{3})+(?!\d))/g, custom.thousands) + (fraction ? custom.decimal + fraction : ''));
+export function customMoney(cents: number, custom: CustomCurrency, local = true): string {
+  const value = cents / 10 ** custom.decimals;
+  const [whole, fraction] = value.toFixed(custom.decimals).split('.');
+  const number =
+    (local ? localAmount(value, custom.decimals) : null) ??
+    digits(whole.replace(/\B(?=(\d{3})+(?!\d))/g, custom.thousands) + (fraction ? custom.decimal + fraction : ''));
   const gap = custom.space ? ' ' : '';
 
   return custom.after ? number + gap + custom.symbol : custom.symbol + gap + number;

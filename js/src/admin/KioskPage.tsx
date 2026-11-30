@@ -996,16 +996,20 @@ export default class KioskPage extends ExtensionPage {
         {/^[A-Z]{3}$/.test(code) && !CURRENCIES.includes(code) ? (
           <p className="KioskCustomCurrency-example">
             {t('admin.settings.custom_example', {
-              example: customMoney(Math.round(1234.5 * 10 ** places), {
-                code,
-                symbol,
-                name: '',
-                decimals: places,
-                after: value('position') === 'after',
-                space: !!value('space') && value('space') !== '0',
-                thousands: THOUSANDS[String(value('thousands'))] ?? ',',
-                decimal: DECIMAL[String(value('decimal'))] ?? '.',
-              }),
+              example: customMoney(
+                Math.round(1234.5 * 10 ** places),
+                {
+                  code,
+                  symbol,
+                  name: '',
+                  decimals: places,
+                  after: value('position') === 'after',
+                  space: !!value('space') && value('space') !== '0',
+                  thousands: THOUSANDS[String(value('thousands'))] ?? ',',
+                  decimal: DECIMAL[String(value('decimal'))] ?? '.',
+                },
+                false
+              ),
             })}
           </p>
         ) : null}
