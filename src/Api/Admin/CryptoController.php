@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api\Admin;
+namespace ErnestDefoe\Kiosk\Api\Admin;
 
-use Ernestdefoe\Kiosk\Api\Concerns;
-use Ernestdefoe\Kiosk\Provider\BTCPay;
-use Ernestdefoe\Kiosk\Provider\NOWPayments;
+use ErnestDefoe\Kiosk\Api\Concerns;
+use ErnestDefoe\Kiosk\Provider\BTCPay;
+use ErnestDefoe\Kiosk\Provider\NOWPayments;
 use Flarum\Foundation\ValidationException;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\TranslatorInterface;

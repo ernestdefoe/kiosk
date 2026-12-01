@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api\Admin;
+namespace ErnestDefoe\Kiosk\Api\Admin;
 
-use Ernestdefoe\Kiosk\Api\Concerns;
-use Ernestdefoe\Kiosk\Provider\PayPalClient;
+use ErnestDefoe\Kiosk\Api\Concerns;
+use ErnestDefoe\Kiosk\Provider\PayPalClient;
 use Flarum\Http\UrlGenerator;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Laminas\Diactoros\Response\JsonResponse;

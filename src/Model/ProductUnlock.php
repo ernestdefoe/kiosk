@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Model;
+namespace ErnestDefoe\Kiosk\Model;
 
 use Flarum\Database\AbstractModel;
 

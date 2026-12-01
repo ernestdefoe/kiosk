@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Service;
+namespace ErnestDefoe\Kiosk\Service;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Model\Ad;
+use ErnestDefoe\Kiosk\Model\Ad;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Contracts\Filesystem\Factory as Filesystem;

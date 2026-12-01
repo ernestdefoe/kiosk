@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Seller;
+namespace ErnestDefoe\Kiosk\Seller;
 
 use Flarum\Foundation\Paths;
 use RuntimeException;

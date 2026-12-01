@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Tests\integration\api;
+namespace ErnestDefoe\Kiosk\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Tests\integration\KioskTestCase;
+use ErnestDefoe\Kiosk\Tests\integration\KioskTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 /** Tags, overlapping products, grants, price edits and the admin's secrets. */
@@ -92,7 +92,7 @@ class AccessTest extends KioskTestCase
         $this->api('POST', '/kiosk/admin/grants', 1, ['user' => 'buyer', 'productId' => $product['id'], 'days' => 7]);
 
         Carbon::setTestNow(Carbon::now()->addDays(11));
-        $out = $this->app()->getContainer()->make(\Ernestdefoe\Kiosk\Service\Sweeper::class)->run();
+        $out = $this->app()->getContainer()->make(\ErnestDefoe\Kiosk\Service\Sweeper::class)->run();
         Carbon::setTestNow();
 
         $this->assertSame(1, $out['closed']);

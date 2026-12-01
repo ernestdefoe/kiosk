@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Access;
+namespace ErnestDefoe\Kiosk\Access;
 
-use Ernestdefoe\Kiosk\Service\Gate;
+use ErnestDefoe\Kiosk\Service\Gate;
 use Flarum\User\User;
 use Illuminate\Database\Eloquent\Builder;
 

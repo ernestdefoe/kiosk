@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Unlock;
+namespace ErnestDefoe\Kiosk\Unlock;
 
 /** Bumps in a tag: each purchase bumps one of the buyer's own discussions to the top. */
 class BumpUnlock extends TagCreditUnlock

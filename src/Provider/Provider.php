@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Provider;
+namespace ErnestDefoe\Kiosk\Provider;
 
-use Ernestdefoe\Kiosk\Model\Payment;
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Model\Payment;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Model\Purchase;
 
 /**
  * A way to be paid. PayPal now; Stripe, BTCPay and a hosted crypto gateway

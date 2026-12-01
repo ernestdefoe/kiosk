@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Unlock;
+namespace ErnestDefoe\Kiosk\Unlock;
 
 use Flarum\Discussion\Discussion;
 use Flarum\Http\UrlGenerator;
@@ -62,6 +62,6 @@ class DiscussionUnlock implements UnlockType
 
     public function prepare(int $targetId): void
     {
-        resolve(\Ernestdefoe\Kiosk\Service\Gate::class)->forget();
+        resolve(\ErnestDefoe\Kiosk\Service\Gate::class)->forget();
     }
 }

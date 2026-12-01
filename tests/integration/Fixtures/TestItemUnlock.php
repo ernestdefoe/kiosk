@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Tests\integration\Fixtures;
+namespace ErnestDefoe\Kiosk\Tests\integration\Fixtures;
 
-use Ernestdefoe\Kiosk\Unlock\SellableByMembers;
-use Ernestdefoe\Kiosk\Unlock\UnlockType;
+use ErnestDefoe\Kiosk\Unlock\SellableByMembers;
+use ErnestDefoe\Kiosk\Unlock\UnlockType;
 use Flarum\User\User;
 
 /** A thing members own: item N belongs to the member whose id is N / 100. */

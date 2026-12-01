@@ -1,17 +1,17 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api\Admin;
+namespace ErnestDefoe\Kiosk\Api\Admin;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Api\Concerns;
-use Ernestdefoe\Kiosk\Model\Payment;
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Model\WebhookEvent;
-use Ernestdefoe\Kiosk\Provider\PayPalClient;
-use Ernestdefoe\Kiosk\Provider\StripeClient;
-use Ernestdefoe\Kiosk\Service\Presenter;
+use ErnestDefoe\Kiosk\Api\Concerns;
+use ErnestDefoe\Kiosk\Model\Payment;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Model\WebhookEvent;
+use ErnestDefoe\Kiosk\Provider\PayPalClient;
+use ErnestDefoe\Kiosk\Provider\StripeClient;
+use ErnestDefoe\Kiosk\Service\Presenter;
 use Flarum\Http\UrlGenerator;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Laminas\Diactoros\Response\JsonResponse;
@@ -63,11 +63,11 @@ class OverviewController implements RequestHandlerInterface
         return new JsonResponse(['data' => [
             'paypal' => self::paypalStatus($this->paypal, $this->settings),
             'stripe' => StripeController::status($this->stripe, $this->settings),
-            ...CryptoController::status(resolve(\Ernestdefoe\Kiosk\Provider\BTCPay::class), resolve(\Ernestdefoe\Kiosk\Provider\NOWPayments::class), $this->settings),
+            ...CryptoController::status(resolve(\ErnestDefoe\Kiosk\Provider\BTCPay::class), resolve(\ErnestDefoe\Kiosk\Provider\NOWPayments::class), $this->settings),
             'webhookUrl' => $this->url->to('api')->route('kiosk.webhooks', ['provider' => 'paypal']),
             'stripeWebhookUrl' => $this->url->to('api')->route('kiosk.webhooks', ['provider' => 'stripe']),
             'checklist' => [
-                'provider' => $this->paypal->isConnected() || $this->stripe->isConnected() || resolve(\Ernestdefoe\Kiosk\Provider\Providers::class)->ready() !== [],
+                'provider' => $this->paypal->isConnected() || $this->stripe->isConnected() || resolve(\ErnestDefoe\Kiosk\Provider\Providers::class)->ready() !== [],
                 'product' => $hasProduct,
                 'sale' => $hasSale,
                 'scheduler' => $this->settings->get('ernestdefoe-kiosk.last_sweep_at') !== null

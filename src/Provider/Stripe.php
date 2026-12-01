@@ -1,17 +1,17 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Provider;
+namespace ErnestDefoe\Kiosk\Provider;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Model\Payment;
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Seller\Account;
-use Ernestdefoe\Kiosk\Seller\Fees;
-use Ernestdefoe\Kiosk\Seller\PaysTo;
-use Ernestdefoe\Kiosk\Seller\SellerProvider;
-use Ernestdefoe\Kiosk\Service\Fulfilment;
+use ErnestDefoe\Kiosk\Model\Payment;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Seller\Account;
+use ErnestDefoe\Kiosk\Seller\Fees;
+use ErnestDefoe\Kiosk\Seller\PaysTo;
+use ErnestDefoe\Kiosk\Seller\SellerProvider;
+use ErnestDefoe\Kiosk\Service\Fulfilment;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\Settings\SettingsRepositoryInterface;

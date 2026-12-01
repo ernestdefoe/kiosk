@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Service;
+namespace ErnestDefoe\Kiosk\Service;
 
-use Ernestdefoe\Kiosk\Model\Payment;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Provider\Crypto;
-use Ernestdefoe\Kiosk\Provider\Providers;
+use ErnestDefoe\Kiosk\Model\Payment;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Provider\Crypto;
+use ErnestDefoe\Kiosk\Provider\Providers;
 
 /** Give back the latest payment of a purchase and end it: for the admin, and for a seller on their own sales. */
 class Refunds
@@ -28,8 +28,8 @@ class Refunds
         // Paid to a member's PayPal email: the money is in their PayPal, so they
         // refund it there and this records it (and ends the buyer's access).
         // A bank transfer is sent back from the bank the same way.
-        $byEmail = ($provider instanceof \Ernestdefoe\Kiosk\Provider\PayPal && $provider->paysByEmail())
-            || $provider instanceof \Ernestdefoe\Kiosk\Provider\Bank;
+        $byEmail = ($provider instanceof \ErnestDefoe\Kiosk\Provider\PayPal && $provider->paysByEmail())
+            || $provider instanceof \ErnestDefoe\Kiosk\Provider\Bank;
 
         if (! $byEmail && ! $provider->refund($payment)) {
             // Crypto can only be sent back from the gateway itself.

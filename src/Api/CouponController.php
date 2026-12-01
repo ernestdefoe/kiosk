@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api;
+namespace ErnestDefoe\Kiosk\Api;
 
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Service\Checkout;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Service\Checkout;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Laminas\Diactoros\Response\JsonResponse;

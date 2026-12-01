@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Tests\integration\api;
+namespace ErnestDefoe\Kiosk\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Extend\UnlockType;
-use Ernestdefoe\Kiosk\Service\Sweeper;
-use Ernestdefoe\Kiosk\Tests\integration\Fixtures\TestItemUnlock;
-use Ernestdefoe\Kiosk\Tests\integration\KioskTestCase;
+use ErnestDefoe\Kiosk\Extend\UnlockType;
+use ErnestDefoe\Kiosk\Service\Sweeper;
+use ErnestDefoe\Kiosk\Tests\integration\Fixtures\TestItemUnlock;
+use ErnestDefoe\Kiosk\Tests\integration\KioskTestCase;
 use Laminas\Diactoros\StreamFactory;
 use Laminas\Diactoros\UploadedFile;
 use PHPUnit\Framework\Attributes\Test;
@@ -332,8 +332,8 @@ class BankTransferTest extends KioskTestCase
     {
         $this->setting('ernestdefoe-kiosk.bank_reference', 'SHOP {number}!!');
         $order = $this->order($this->gold());
-        $purchase = \Ernestdefoe\Kiosk\Model\Purchase::query()->where('number', $order['number'])->firstOrFail();
-        $mail = (new \Ernestdefoe\Kiosk\Notification\PurchaseBlueprint($purchase, 'awaiting'))->email();
+        $purchase = \ErnestDefoe\Kiosk\Model\Purchase::query()->where('number', $order['number'])->firstOrFail();
+        $mail = (new \ErnestDefoe\Kiosk\Notification\PurchaseBlueprint($purchase, 'awaiting'))->email();
         $params = $mail['params'];
 
         // Only characters every bank takes.
@@ -346,6 +346,6 @@ class BankTransferTest extends KioskTestCase
         $this->assertNotSame('', $params['{deadline}']);
 
         // Other emails about the order never carry the account.
-        $this->assertArrayNotHasKey('block', (new \Ernestdefoe\Kiosk\Notification\PurchaseBlueprint($purchase, 'receipt'))->email());
+        $this->assertArrayNotHasKey('block', (new \ErnestDefoe\Kiosk\Notification\PurchaseBlueprint($purchase, 'receipt'))->email());
     }
 }

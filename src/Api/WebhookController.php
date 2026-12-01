@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api;
+namespace ErnestDefoe\Kiosk\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Model\WebhookEvent;
-use Ernestdefoe\Kiosk\Provider\Providers;
-use Ernestdefoe\Kiosk\Provider\WebhookProvider;
-use Ernestdefoe\Kiosk\Seller\Account;
+use ErnestDefoe\Kiosk\Model\WebhookEvent;
+use ErnestDefoe\Kiosk\Provider\Providers;
+use ErnestDefoe\Kiosk\Provider\WebhookProvider;
+use ErnestDefoe\Kiosk\Seller\Account;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Illuminate\Database\QueryException;
 use Laminas\Diactoros\Response\EmptyResponse;

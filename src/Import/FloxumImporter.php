@@ -1,17 +1,17 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Import;
+namespace ErnestDefoe\Kiosk\Import;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Model\Entitlement;
-use Ernestdefoe\Kiosk\Model\Payment;
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Provider\StripeClient;
-use Ernestdefoe\Kiosk\Service\Access;
-use Ernestdefoe\Kiosk\Service\Fulfilment;
-use Ernestdefoe\Kiosk\Service\ProductSaver;
+use ErnestDefoe\Kiosk\Model\Entitlement;
+use ErnestDefoe\Kiosk\Model\Payment;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Provider\StripeClient;
+use ErnestDefoe\Kiosk\Service\Access;
+use ErnestDefoe\Kiosk\Service\Fulfilment;
+use ErnestDefoe\Kiosk\Service\ProductSaver;
 use Flarum\Foundation\ValidationException;
 use Flarum\User\User;
 use Illuminate\Database\ConnectionInterface;

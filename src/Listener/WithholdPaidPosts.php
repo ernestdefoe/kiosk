@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Listener;
+namespace ErnestDefoe\Kiosk\Listener;
 
-use Ernestdefoe\Kiosk\Service\Gate;
+use ErnestDefoe\Kiosk\Service\Gate;
 use Flarum\Notification\Blueprint\BlueprintInterface;
 use Flarum\Post\Post;
 use Flarum\User\User;

@@ -1,13 +1,13 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api\Admin;
+namespace ErnestDefoe\Kiosk\Api\Admin;
 
-use Ernestdefoe\Kiosk\Api\Concerns;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Provider\Providers;
-use Ernestdefoe\Kiosk\Service\Fulfilment;
-use Ernestdefoe\Kiosk\Service\Presenter;
+use ErnestDefoe\Kiosk\Api\Concerns;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Provider\Providers;
+use ErnestDefoe\Kiosk\Service\Fulfilment;
+use ErnestDefoe\Kiosk\Service\Presenter;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
@@ -99,7 +99,7 @@ class PurchasesController implements RequestHandlerInterface
                 break;
 
             case 'refund':
-                if ($reason = resolve(\Ernestdefoe\Kiosk\Service\Refunds::class)->refund($purchase)) {
+                if ($reason = resolve(\ErnestDefoe\Kiosk\Service\Refunds::class)->refund($purchase)) {
                     throw $this->error($reason);
                 }
                 break;

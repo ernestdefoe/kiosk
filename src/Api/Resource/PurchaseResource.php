@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api\Resource;
+namespace ErnestDefoe\Kiosk\Api\Resource;
 
-use Ernestdefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Model\Purchase;
 use Flarum\Api\Resource\AbstractDatabaseResource;
 use Flarum\Api\Schema;
 

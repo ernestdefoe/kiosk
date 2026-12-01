@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Service;
+namespace ErnestDefoe\Kiosk\Service;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Model\Coupon;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Notification\PurchaseBlueprint;
+use ErnestDefoe\Kiosk\Model\Coupon;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Notification\PurchaseBlueprint;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\Notification\NotificationSyncer;

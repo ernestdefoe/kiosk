@@ -1,19 +1,19 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api;
+namespace ErnestDefoe\Kiosk\Api;
 
-use Ernestdefoe\Kiosk\Model\Payment;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Seller\Account;
-use Ernestdefoe\Kiosk\Seller\Connect;
-use Ernestdefoe\Kiosk\Seller\Fees;
-use Ernestdefoe\Kiosk\Seller\Listings;
-use Ernestdefoe\Kiosk\Seller\Sellers;
-use Ernestdefoe\Kiosk\Service\Presenter;
-use Ernestdefoe\Kiosk\Service\Refunds;
-use Ernestdefoe\Kiosk\Unlock\Registry;
-use Ernestdefoe\Kiosk\Unlock\SellableByMembers;
+use ErnestDefoe\Kiosk\Model\Payment;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Seller\Account;
+use ErnestDefoe\Kiosk\Seller\Connect;
+use ErnestDefoe\Kiosk\Seller\Fees;
+use ErnestDefoe\Kiosk\Seller\Listings;
+use ErnestDefoe\Kiosk\Seller\Sellers;
+use ErnestDefoe\Kiosk\Service\Presenter;
+use ErnestDefoe\Kiosk\Service\Refunds;
+use ErnestDefoe\Kiosk\Unlock\Registry;
+use ErnestDefoe\Kiosk\Unlock\SellableByMembers;
 use Flarum\Foundation\ValidationException;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\TranslatorInterface;

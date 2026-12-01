@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Tests\integration\api;
+namespace ErnestDefoe\Kiosk\Tests\integration\api;
 
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Notification\PurchaseBlueprint;
-use Ernestdefoe\Kiosk\Service\Currency;
-use Ernestdefoe\Kiosk\Tests\integration\KioskTestCase;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Notification\PurchaseBlueprint;
+use ErnestDefoe\Kiosk\Service\Currency;
+use ErnestDefoe\Kiosk\Tests\integration\KioskTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 /**

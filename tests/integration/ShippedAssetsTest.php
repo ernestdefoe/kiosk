@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Tests\integration;
+namespace ErnestDefoe\Kiosk\Tests\integration;
 
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;

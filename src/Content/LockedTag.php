@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Content;
+namespace ErnestDefoe\Kiosk\Content;
 
-use Ernestdefoe\Kiosk\Service\PaidTags;
+use ErnestDefoe\Kiosk\Service\PaidTags;
 use Flarum\Frontend\Document;
 use Flarum\Http\RequestUtil;
 use Flarum\Tags\Content\Tag as TagContent;

@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api\Admin;
+namespace ErnestDefoe\Kiosk\Api\Admin;
 
-use Ernestdefoe\Kiosk\Api\Concerns;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Service\Presenter;
+use ErnestDefoe\Kiosk\Api\Concerns;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Service\Presenter;
 use Flarum\User\User;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;

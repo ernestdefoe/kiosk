@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Seller;
+namespace ErnestDefoe\Kiosk\Seller;
 
 /**
  * A member's own server (their BTCPay) is someone else's machine: Kiosk only

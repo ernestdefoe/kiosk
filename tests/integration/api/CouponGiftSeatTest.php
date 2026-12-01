@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Tests\integration\api;
+namespace ErnestDefoe\Kiosk\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Tests\integration\KioskTestCase;
+use ErnestDefoe\Kiosk\Tests\integration\KioskTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 /** Coupons, gifts, team seats and switching plan. */

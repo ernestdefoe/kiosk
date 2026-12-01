@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Seller;
+namespace ErnestDefoe\Kiosk\Seller;
 
-use Ernestdefoe\Kiosk\Provider\Providers;
+use ErnestDefoe\Kiosk\Provider\Providers;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\User;
 
@@ -46,7 +46,7 @@ class Sellers
         $bindable = array_values(array_filter($this->providers->keys(), function (string $key) {
             $provider = $this->providers->get($key);
             // Stripe hangs members' accounts off the forum's own, with its Connect endpoint made.
-            if ($provider instanceof \Ernestdefoe\Kiosk\Provider\Stripe) {
+            if ($provider instanceof \ErnestDefoe\Kiosk\Provider\Stripe) {
                 return $provider->isReady() && $provider->client()->setting('connect_webhook_secret') !== '';
             }
 
@@ -83,7 +83,7 @@ class Sellers
         $out = [];
         foreach ($accounts as $account) {
             if ($bound = $this->providers->forAccount($account)) {
-                $out[] = ['key' => $account->provider, 'mode' => $account->mode, 'recurring' => $bound->supports(\Ernestdefoe\Kiosk\Model\Price::monthly()), 'anyCurrency' => $account->provider === \Ernestdefoe\Kiosk\Provider\Bank::KEY];
+                $out[] = ['key' => $account->provider, 'mode' => $account->mode, 'recurring' => $bound->supports(\ErnestDefoe\Kiosk\Model\Price::monthly()), 'anyCurrency' => $account->provider === \ErnestDefoe\Kiosk\Provider\Bank::KEY];
             }
         }
 

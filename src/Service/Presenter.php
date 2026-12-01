@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Service;
+namespace ErnestDefoe\Kiosk\Service;
 
-use Ernestdefoe\Kiosk\Model\Entitlement;
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Unlock\Registry;
+use ErnestDefoe\Kiosk\Model\Entitlement;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Unlock\Registry;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
 use Illuminate\Database\ConnectionInterface;
@@ -25,7 +25,7 @@ class Presenter
         private Registry $types,
         private TranslatorInterface $translator,
         private ConnectionInterface $db,
-        private \Ernestdefoe\Kiosk\Provider\Providers $providers,
+        private \ErnestDefoe\Kiosk\Provider\Providers $providers,
     ) {
     }
 
@@ -40,7 +40,7 @@ class Presenter
         $tagIds = $products->flatMap(fn (Product $p) => $p->unlocks->where('type', 'tag')->pluck('target_id'))->unique()->values()->all();
         $teasers = $tagIds ? resolve(\Illuminate\Database\ConnectionInterface::class)->table('kiosk_tag_groups')->whereIn('tag_id', $tagIds)->pluck('teaser', 'tag_id')->all() : [];
 
-        $sellers = resolve(\Ernestdefoe\Kiosk\Seller\Sellers::class);
+        $sellers = resolve(\ErnestDefoe\Kiosk\Seller\Sellers::class);
         $ready = $sellers->readyAccounts($products->pluck('seller_id')->filter()->map(fn ($v) => (int) $v)->unique()->values()->all());
 
         return $products->map(fn (Product $p) => [
@@ -200,7 +200,7 @@ class Presenter
                 'note' => $p->proof_note,
                 'at' => $p->proof_at->toIso8601String(),
             ] : null,
-        ] + ($bank instanceof \Ernestdefoe\Kiosk\Provider\Bank ? $bank->payTo() : []);
+        ] + ($bank instanceof \ErnestDefoe\Kiosk\Provider\Bank ? $bank->payTo() : []);
     }
 
     /**

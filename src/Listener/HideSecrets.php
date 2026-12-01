@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Listener;
+namespace ErnestDefoe\Kiosk\Listener;
 
 use Flarum\Settings\Event\Deserializing;
 

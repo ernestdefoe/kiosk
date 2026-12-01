@@ -1,13 +1,13 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api;
+namespace ErnestDefoe\Kiosk\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Provider\Providers;
-use Ernestdefoe\Kiosk\Service\Presenter;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Provider\Providers;
+use ErnestDefoe\Kiosk\Service\Presenter;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -36,7 +36,7 @@ class StoreController implements RequestHandlerInterface
         $type = isset($q['type']) ? (string) $q['type'] : null;
         $id = isset($q['id']) ? (int) $q['id'] : 0;
 
-        $sellers = resolve(\Ernestdefoe\Kiosk\Seller\Sellers::class);
+        $sellers = resolve(\ErnestDefoe\Kiosk\Seller\Sellers::class);
         $seller = isset($q['seller']) ? (int) $q['seller'] : 0;
 
         $products = Product::query()
@@ -87,7 +87,7 @@ class StoreController implements RequestHandlerInterface
                     ->all(),
                 // `recurring`: whether it can take a subscription (crypto can't).
                 // `anyCurrency`: whether it can take the forum's own currency (only a bank transfer can).
-                'providers' => array_map(fn ($p) => ['key' => $p->key(), 'mode' => $p->mode(), 'recurring' => $p->supports(Price::monthly()), 'anyCurrency' => $p->key() === \Ernestdefoe\Kiosk\Provider\Bank::KEY], $this->providers->ready()),
+                'providers' => array_map(fn ($p) => ['key' => $p->key(), 'mode' => $p->mode(), 'recurring' => $p->supports(Price::monthly()), 'anyCurrency' => $p->key() === \ErnestDefoe\Kiosk\Provider\Bank::KEY], $this->providers->ready()),
                 'termsUrl' => $this->settings->get('ernestdefoe-kiosk.terms_url') ?: null,
             ],
         ]);

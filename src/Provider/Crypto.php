@@ -1,15 +1,15 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Provider;
+namespace ErnestDefoe\Kiosk\Provider;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Model\Payment;
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Seller\Account;
-use Ernestdefoe\Kiosk\Seller\PaysTo;
-use Ernestdefoe\Kiosk\Seller\SellerProvider;
-use Ernestdefoe\Kiosk\Service\Fulfilment;
+use ErnestDefoe\Kiosk\Model\Payment;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Seller\Account;
+use ErnestDefoe\Kiosk\Seller\PaysTo;
+use ErnestDefoe\Kiosk\Seller\SellerProvider;
+use ErnestDefoe\Kiosk\Service\Fulfilment;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\Settings\SettingsRepositoryInterface;
@@ -125,13 +125,13 @@ abstract class Crypto implements Provider, WebhookProvider, SellerProvider
         // A member's own server: public https only, no redirects, short timeouts.
         $member = [];
         if ($this->payee) {
-            $host = \Ernestdefoe\Kiosk\Seller\SafeHost::resolve($url);
+            $host = \ErnestDefoe\Kiosk\Seller\SafeHost::resolve($url);
             if ($host === null) {
                 $this->log->warning('[kiosk] '.$this->key().' refused a request to a non-public host for seller account '.$this->payee->id);
 
                 return null;
             }
-            $member = \Ernestdefoe\Kiosk\Seller\SafeHost::options($host);
+            $member = \ErnestDefoe\Kiosk\Seller\SafeHost::options($host);
         }
 
         try {

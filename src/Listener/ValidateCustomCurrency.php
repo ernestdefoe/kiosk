@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Listener;
+namespace ErnestDefoe\Kiosk\Listener;
 
-use Ernestdefoe\Kiosk\Service\Currency;
+use ErnestDefoe\Kiosk\Service\Currency;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\Settings\Event\Saving;

@@ -41,12 +41,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Ernestdefoe\\Kiosk\\": "src/"
-        }
+            "ErnestDefoe\\Kiosk\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Ernestdefoe\\Kiosk\\Tests\\": "tests/"
+            "ErnestDefoe\\Kiosk\\Tests\\": "tests/"
         }
     },
     "extra": {

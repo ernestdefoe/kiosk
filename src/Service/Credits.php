@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Service;
+namespace ErnestDefoe\Kiosk\Service;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Model\Entitlement;
-use Ernestdefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Entitlement;
+use ErnestDefoe\Kiosk\Model\Price;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Database\ConnectionInterface;

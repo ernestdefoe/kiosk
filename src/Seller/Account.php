@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Seller;
+namespace ErnestDefoe\Kiosk\Seller;
 
 use Carbon\Carbon;
 use Flarum\Database\AbstractModel;

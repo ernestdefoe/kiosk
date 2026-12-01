@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Service;
+namespace ErnestDefoe\Kiosk\Service;
 
 use Flarum\Discussion\Discussion;
 use Flarum\User\User;

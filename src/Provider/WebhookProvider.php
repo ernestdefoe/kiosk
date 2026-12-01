@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Provider;
+namespace ErnestDefoe\Kiosk\Provider;
 
 /** A provider that tells Kiosk about payments by webhook. */
 interface WebhookProvider

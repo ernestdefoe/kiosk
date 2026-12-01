@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Unlock;
+namespace ErnestDefoe\Kiosk\Unlock;
 
 /** Tips and bounties in a tag: a Back this button on its discussions, with a pay-what-you-want price. */
 class TipUnlock extends TagCreditUnlock

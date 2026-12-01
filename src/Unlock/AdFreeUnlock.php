@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Unlock;
+namespace ErnestDefoe\Kiosk\Unlock;
 
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;

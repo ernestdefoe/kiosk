@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Console;
+namespace ErnestDefoe\Kiosk\Console;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Service\Sweeper;
+use ErnestDefoe\Kiosk\Service\Sweeper;
 use Flarum\Console\AbstractCommand;
 use Flarum\Settings\SettingsRepositoryInterface;
 

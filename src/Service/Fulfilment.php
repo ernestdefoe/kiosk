@@ -1,16 +1,16 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Service;
+namespace ErnestDefoe\Kiosk\Service;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Event;
-use Ernestdefoe\Kiosk\Model\Entitlement;
-use Ernestdefoe\Kiosk\Model\Payment;
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Notification\PurchaseBlueprint;
-use Ernestdefoe\Kiosk\Unlock\Registry;
+use ErnestDefoe\Kiosk\Event;
+use ErnestDefoe\Kiosk\Model\Entitlement;
+use ErnestDefoe\Kiosk\Model\Payment;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Notification\PurchaseBlueprint;
+use ErnestDefoe\Kiosk\Unlock\Registry;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\User;
@@ -140,14 +140,14 @@ class Fulfilment
         if ($purchase->status !== Purchase::EXPIRED || $purchase->cancel_at_period_end) {
             return false;
         }
-        $coupon = $purchase->coupon_code ? \Ernestdefoe\Kiosk\Model\Coupon::query()->where('code', $purchase->coupon_code)->first() : null;
+        $coupon = $purchase->coupon_code ? \ErnestDefoe\Kiosk\Model\Coupon::query()->where('code', $purchase->coupon_code)->first() : null;
         if ($purchase->coupon_code && ! $coupon?->reserve()) {
             $this->log->error('[kiosk] '.$purchase->number.' was paid after it expired, but its coupon '.$purchase->coupon_code.' has no uses left. Grant it by hand if it should open.');
 
             return false;
         }
         if (! Purchase::query()->whereKey($purchase->id)->where('status', Purchase::EXPIRED)->update(['status' => Purchase::PENDING])) {
-            \Ernestdefoe\Kiosk\Model\Coupon::release($purchase->coupon_code);
+            \ErnestDefoe\Kiosk\Model\Coupon::release($purchase->coupon_code);
 
             return false;
         }
@@ -166,7 +166,7 @@ class Fulfilment
             return false;
         }
 
-        $provider = resolve(\Ernestdefoe\Kiosk\Provider\Providers::class)->forPurchase($purchase);
+        $provider = resolve(\ErnestDefoe\Kiosk\Provider\Providers::class)->forPurchase($purchase);
 
         if ($provider && $provider->mode() !== $purchase->mode) {
             $this->log->warning('[kiosk] '.$purchase->number.' was made in '.$purchase->mode.' mode; '.$purchase->provider.' is in '.$provider->mode().' mode now, so it opens nothing.');
@@ -189,7 +189,7 @@ class Fulfilment
         $purchase->cancel_at_period_end = true;
         $purchase->save();
         if ($expiring) {
-            \Ernestdefoe\Kiosk\Model\Coupon::release($purchase->coupon_code);
+            \ErnestDefoe\Kiosk\Model\Coupon::release($purchase->coupon_code);
         }
 
         // Recurring access was given grace past period_end for late renewals;
@@ -234,7 +234,7 @@ class Fulfilment
             $payment->currency = strtoupper($currency);
             $payment->status = Payment::COMPLETED;
             // A member's Stripe sale: the forum's cut Stripe took from it.
-            $payment->fee_cents = $purchase->seller_id && $purchase->provider === 'stripe' ? resolve(\Ernestdefoe\Kiosk\Seller\Fees::class)->cut($amountCents) : 0;
+            $payment->fee_cents = $purchase->seller_id && $purchase->provider === 'stripe' ? resolve(\ErnestDefoe\Kiosk\Seller\Fees::class)->cut($amountCents) : 0;
             $payment->created_at = Carbon::now();
             $payment->save();
 

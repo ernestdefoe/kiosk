@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api;
+namespace ErnestDefoe\Kiosk\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Service\Credits;
-use Ernestdefoe\Kiosk\Service\Gate;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Service\Credits;
+use ErnestDefoe\Kiosk\Service\Gate;
 use Flarum\Discussion\Discussion;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;

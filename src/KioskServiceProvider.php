@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Kiosk;
+namespace ErnestDefoe\Kiosk;
 
-use Ernestdefoe\Kiosk\Provider\Providers;
-use Ernestdefoe\Kiosk\Service\Access;
-use Ernestdefoe\Kiosk\Unlock\Registry;
+use ErnestDefoe\Kiosk\Provider\Providers;
+use ErnestDefoe\Kiosk\Service\Access;
+use ErnestDefoe\Kiosk\Unlock\Registry;
 use Flarum\Foundation\AbstractServiceProvider;
 use Illuminate\Contracts\Container\Container;
 
@@ -23,6 +23,12 @@ class KioskServiceProvider extends AbstractServiceProvider
         $this->container->singleton(Access::class);
         $this->container->singleton(Service\Gate::class);
         $this->container->singleton(Service\Credits::class);
+
+        // The namespace was Ernestdefoe\Kiosk\ (lower-case d) until this release: an extension that still
+        // resolves these by that spelling gets the same shared instance (container keys are case-sensitive).
+        foreach ([Registry::class, Providers::class, Access::class, Service\Gate::class, Service\Credits::class] as $abstract) {
+            $this->container->alias($abstract, 'Ernestdefoe'.substr($abstract, 11)); // standards-ok: compat spelling
+        }
     }
 
     public function boot(\Illuminate\Contracts\Events\Dispatcher $events): void

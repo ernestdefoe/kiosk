@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api\Transfer;
+namespace ErnestDefoe\Kiosk\Api\Transfer;
 
-use Ernestdefoe\Kiosk\Api\Concerns;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Provider\Bank;
+use ErnestDefoe\Kiosk\Api\Concerns;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Provider\Bank;
 use Flarum\Foundation\ValidationException;
 use Flarum\User\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;

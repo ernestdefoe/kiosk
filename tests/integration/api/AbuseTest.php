@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Tests\integration\api;
+namespace ErnestDefoe\Kiosk\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Tests\integration\KioskTestCase;
+use ErnestDefoe\Kiosk\Tests\integration\KioskTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 /**
@@ -32,7 +32,7 @@ class AbuseTest extends KioskTestCase
 
         // An abandoned checkout gives its use back.
         $this->db()->table('kiosk_purchases')->where('number', $a)->update(['created_at' => Carbon::now()->subHours(4)]);
-        $this->app()->getContainer()->make(\Ernestdefoe\Kiosk\Service\Sweeper::class)->run();
+        $this->app()->getContainer()->make(\ErnestDefoe\Kiosk\Service\Sweeper::class)->run();
         $this->assertSame(0, (int) $this->db()->table('kiosk_coupons')->value('used_count'));
         $this->assertSame(200, $this->api('POST', '/kiosk/checkout', 2, ['priceId' => $product['prices'][0]['id'], 'provider' => 'paypal', 'coupon' => 'half'])->getStatusCode());
     }
@@ -175,7 +175,7 @@ class AbuseTest extends KioskTestCase
                 return \Flarum\Discussion\Discussion::class;
             }
         };
-        $withhold = $this->app()->getContainer()->make(\Ernestdefoe\Kiosk\Listener\WithholdPaidPosts::class);
+        $withhold = $this->app()->getContainer()->make(\ErnestDefoe\Kiosk\Listener\WithholdPaidPosts::class);
         $staff = \Flarum\User\User::query()->find(self::STAFF);
         $kept = $withhold($blueprint, [\Flarum\User\User::query()->find(2), $staff]);
 
@@ -190,7 +190,7 @@ class AbuseTest extends KioskTestCase
         $number = $this->json($this->api('POST', '/kiosk/checkout', self::BUYER, ['priceId' => $product['prices'][0]['id'], 'provider' => 'paypal', 'coupon' => 'half']))['data']['number'];
 
         $this->db()->table('kiosk_purchases')->update(['created_at' => Carbon::now()->subHours(4)]);
-        $this->app()->getContainer()->make(\Ernestdefoe\Kiosk\Service\Sweeper::class)->run();
+        $this->app()->getContainer()->make(\ErnestDefoe\Kiosk\Service\Sweeper::class)->run();
         $this->assertSame('expired', $this->db()->table('kiosk_purchases')->value('status'));
         $this->assertSame(0, (int) $this->db()->table('kiosk_coupons')->value('used_count'));
 
@@ -209,7 +209,7 @@ class AbuseTest extends KioskTestCase
         $this->assertSame(201, $this->api('POST', '/kiosk/admin/coupons', 1, ['code' => 'half', 'kind' => 'percent', 'value' => 50, 'maxUses' => 1])->getStatusCode());
         $number = $this->json($this->api('POST', '/kiosk/checkout', self::BUYER, ['priceId' => $product['prices'][0]['id'], 'provider' => 'paypal', 'coupon' => 'half']))['data']['number'];
         $this->db()->table('kiosk_purchases')->update(['created_at' => Carbon::now()->subHours(4)]);
-        $this->app()->getContainer()->make(\Ernestdefoe\Kiosk\Service\Sweeper::class)->run();
+        $this->app()->getContainer()->make(\ErnestDefoe\Kiosk\Service\Sweeper::class)->run();
 
         // Someone else uses the freed use first.
         $this->db()->table('kiosk_coupons')->update(['used_count' => 1]);

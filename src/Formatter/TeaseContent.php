@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Formatter;
+namespace ErnestDefoe\Kiosk\Formatter;
 
-use Ernestdefoe\Kiosk\Service\Gate;
+use ErnestDefoe\Kiosk\Service\Gate;
 use Flarum\Http\RequestUtil;
 use Flarum\Post\CommentPost;
 use Flarum\User\Guest;

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Unlock;
+namespace ErnestDefoe\Kiosk\Unlock;
 
-use Ernestdefoe\Kiosk\Service\Access;
+use ErnestDefoe\Kiosk\Service\Access;
 use Flarum\Group\Group;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\TranslatorInterface;
@@ -29,7 +29,7 @@ class TagUnlock implements UnlockType
         private UrlGenerator $url,
         private TranslatorInterface $translator,
         private Access $access,
-        private \Ernestdefoe\Kiosk\Service\Gate $gate,
+        private \ErnestDefoe\Kiosk\Service\Gate $gate,
     ) {
     }
 

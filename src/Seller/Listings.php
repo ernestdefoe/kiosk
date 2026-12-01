@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Seller;
+namespace ErnestDefoe\Kiosk\Seller;
 
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Service\ProductSaver;
-use Ernestdefoe\Kiosk\Unlock\Registry;
-use Ernestdefoe\Kiosk\Unlock\SellableByMembers;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Service\ProductSaver;
+use ErnestDefoe\Kiosk\Unlock\Registry;
+use ErnestDefoe\Kiosk\Unlock\SellableByMembers;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;

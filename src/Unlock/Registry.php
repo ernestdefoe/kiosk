@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Unlock;
+namespace ErnestDefoe\Kiosk\Unlock;
 
 use Illuminate\Contracts\Container\Container;
 

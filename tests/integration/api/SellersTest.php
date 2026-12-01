@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Tests\integration\api;
+namespace ErnestDefoe\Kiosk\Tests\integration\api;
 
-use Ernestdefoe\Kiosk\Extend\UnlockType;
-use Ernestdefoe\Kiosk\Tests\integration\Fixtures\TestItemUnlock;
-use Ernestdefoe\Kiosk\Tests\integration\KioskTestCase;
+use ErnestDefoe\Kiosk\Extend\UnlockType;
+use ErnestDefoe\Kiosk\Tests\integration\Fixtures\TestItemUnlock;
+use ErnestDefoe\Kiosk\Tests\integration\KioskTestCase;
 use Laminas\Diactoros\StreamFactory;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -228,7 +228,7 @@ class SellersTest extends KioskTestCase
     {
         $now = \Carbon\Carbon::now();
         $this->db()->table('users')->insertOrIgnore(['id' => $id, 'username' => 'seller'.$id, 'email' => "s$id@machine.local", 'password' => 'x', 'is_email_confirmed' => 1, 'joined_at' => $now]);
-        $account = new \Ernestdefoe\Kiosk\Seller\Account(['user_id' => $id, 'provider' => 'paypal', 'mode' => 'sandbox', 'status' => 'connected']);
+        $account = new \ErnestDefoe\Kiosk\Seller\Account(['user_id' => $id, 'provider' => 'paypal', 'mode' => 'sandbox', 'status' => 'connected']);
         $account->setCredentials(['client_id' => 'c'.$id, 'secret' => 's'.$id, 'webhook_id' => 'WH-'.$id]);
         $account->save();
         $product = $this->db()->table('kiosk_products')->insertGetId(['name' => "Listing $id", 'slug' => "listing-$id", 'seller_id' => $id, 'is_active' => true, 'created_at' => $now, 'updated_at' => $now]);
@@ -313,9 +313,9 @@ class SellersTest extends KioskTestCase
     public function members_servers_must_be_public_https(): void
     {
         foreach (['http://1.1.1.1', 'https://127.0.0.1', 'https://10.0.0.5', 'https://169.254.169.254', 'https://100.64.0.1', 'https://[::1]', 'https://[::ffff:127.0.0.1]', 'https://0177.0.0.1', 'https://user:pw@1.1.1.1', 'https://localhost'] as $url) {
-            $this->assertNull(\Ernestdefoe\Kiosk\Seller\SafeHost::resolve($url), $url);
+            $this->assertNull(\ErnestDefoe\Kiosk\Seller\SafeHost::resolve($url), $url);
         }
-        $this->assertSame('1.1.1.1', \Ernestdefoe\Kiosk\Seller\SafeHost::resolve('https://1.1.1.1/btcpay')['ip']);
+        $this->assertSame('1.1.1.1', \ErnestDefoe\Kiosk\Seller\SafeHost::resolve('https://1.1.1.1/btcpay')['ip']);
     }
 
     #[Test]

@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Provider;
+namespace ErnestDefoe\Kiosk\Provider;
 
-use Ernestdefoe\Kiosk\Model\Money;
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Model\Money;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Model\Purchase;
 
 /**
  * BTCPay Server: the owner's own, self-hosted Bitcoin (and Lightning) checkout.
@@ -172,7 +172,7 @@ class BTCPay extends Crypto
         if ($this->payee) {
             $this->payee->setCredentials($values);
             $this->payee->external_id = $values['store_id'];
-            $this->payee->status = $values['webhook_secret'] !== '' ? \Ernestdefoe\Kiosk\Seller\Account::CONNECTED : \Ernestdefoe\Kiosk\Seller\Account::PENDING;
+            $this->payee->status = $values['webhook_secret'] !== '' ? \ErnestDefoe\Kiosk\Seller\Account::CONNECTED : \ErnestDefoe\Kiosk\Seller\Account::PENDING;
             $this->payee->save();
 
             return;

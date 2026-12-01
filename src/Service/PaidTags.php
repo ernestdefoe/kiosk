@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Service;
+namespace ErnestDefoe\Kiosk\Service;
 
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;

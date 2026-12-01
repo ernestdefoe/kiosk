@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api\Admin;
+namespace ErnestDefoe\Kiosk\Api\Admin;
 
-use Ernestdefoe\Kiosk\Api\Concerns;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Service\Presenter;
+use ErnestDefoe\Kiosk\Api\Concerns;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Service\Presenter;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -33,7 +33,7 @@ class ListingsController implements RequestHandlerInterface
             $product->review = $approve ? null : Product::REJECTED;
             $product->review_note = $approve ? null : (mb_substr(trim((string) ($body['note'] ?? '')), 0, 255) ?: null);
             $product->save();
-            $approve ? resolve(\Ernestdefoe\Kiosk\Seller\Listings::class)->approved($product) : resolve(\Ernestdefoe\Kiosk\Seller\Listings::class)->released($product);
+            $approve ? resolve(\ErnestDefoe\Kiosk\Seller\Listings::class)->approved($product) : resolve(\ErnestDefoe\Kiosk\Seller\Listings::class)->released($product);
         }
 
         $all = ($this->query($request)['review'] ?? '') === 'all';

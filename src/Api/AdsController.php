@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api;
+namespace ErnestDefoe\Kiosk\Api;
 
-use Ernestdefoe\Kiosk\Service\Ads;
+use ErnestDefoe\Kiosk\Service\Ads;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Laminas\Diactoros\Response\EmptyResponse;
 use Psr\Http\Message\ResponseInterface;

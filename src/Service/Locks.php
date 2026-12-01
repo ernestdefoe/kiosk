@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Service;
+namespace ErnestDefoe\Kiosk\Service;
 
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;

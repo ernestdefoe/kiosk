@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Console;
+namespace ErnestDefoe\Kiosk\Console;
 
-use Ernestdefoe\Kiosk\Import\FloxumImporter;
-use Ernestdefoe\Kiosk\Provider\StripeClient;
+use ErnestDefoe\Kiosk\Import\FloxumImporter;
+use ErnestDefoe\Kiosk\Provider\StripeClient;
 use Flarum\Console\AbstractCommand;
 use Symfony\Component\Console\Input\InputOption;
 

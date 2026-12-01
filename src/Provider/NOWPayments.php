@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Provider;
+namespace ErnestDefoe\Kiosk\Provider;
 
-use Ernestdefoe\Kiosk\Model\Money;
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Model\Money;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Model\Purchase;
 
 /**
  * NOWPayments: a hosted gateway taking 300+ coins, for owners who don't run

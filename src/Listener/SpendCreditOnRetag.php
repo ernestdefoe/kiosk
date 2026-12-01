@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Listener;
+namespace ErnestDefoe\Kiosk\Listener;
 
-use Ernestdefoe\Kiosk\Service\Credits;
+use ErnestDefoe\Kiosk\Service\Credits;
 use Flarum\Tags\Event\DiscussionWasTagged;
 use Illuminate\Database\ConnectionInterface;
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Service;
+namespace ErnestDefoe\Kiosk\Service;
 
-use Ernestdefoe\Kiosk\Model\Money;
+use ErnestDefoe\Kiosk\Model\Money;
 use Flarum\Settings\SettingsRepositoryInterface;
 
 /**

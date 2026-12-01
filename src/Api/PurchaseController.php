@@ -1,13 +1,13 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api;
+namespace ErnestDefoe\Kiosk\Api;
 
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Provider\Providers;
-use Ernestdefoe\Kiosk\Service\Fulfilment;
-use Ernestdefoe\Kiosk\Service\Presenter;
-use Ernestdefoe\Kiosk\Service\Seats;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Provider\Providers;
+use ErnestDefoe\Kiosk\Service\Fulfilment;
+use ErnestDefoe\Kiosk\Service\Presenter;
+use ErnestDefoe\Kiosk\Service\Seats;
 use Flarum\Foundation\ValidationException;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\TranslatorInterface;

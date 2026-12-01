@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api;
+namespace ErnestDefoe\Kiosk\Api;
 
-use Ernestdefoe\Kiosk\Service\Checkout;
+use ErnestDefoe\Kiosk\Service\Checkout;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;

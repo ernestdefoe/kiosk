@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Tests\integration\api;
+namespace ErnestDefoe\Kiosk\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Import\FloxumImporter;
-use Ernestdefoe\Kiosk\Tests\integration\KioskTestCase;
+use ErnestDefoe\Kiosk\Import\FloxumImporter;
+use ErnestDefoe\Kiosk\Tests\integration\KioskTestCase;
 use Illuminate\Database\Schema\Blueprint;
 use PHPUnit\Framework\Attributes\Test;
 

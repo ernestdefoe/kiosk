@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api;
+namespace ErnestDefoe\Kiosk\Api;
 
 use Flarum\Http\RequestUtil;
 use Flarum\User\User;

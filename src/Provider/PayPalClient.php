@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Provider;
+namespace ErnestDefoe\Kiosk\Provider;
 
 use Flarum\Settings\SettingsRepositoryInterface;
 use GuzzleHttp\Client;

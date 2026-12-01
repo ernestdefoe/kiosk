@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Unlock;
+namespace ErnestDefoe\Kiosk\Unlock;
 
 use Flarum\Http\UrlGenerator;
 use Flarum\Tags\Tag;
@@ -49,6 +49,6 @@ abstract class TagCreditUnlock implements UnlockType
 
     public function prepare(int $targetId): void
     {
-        resolve(\Ernestdefoe\Kiosk\Service\Credits::class)->forget();
+        resolve(\ErnestDefoe\Kiosk\Service\Credits::class)->forget();
     }
 }

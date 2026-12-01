@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Event;
+namespace ErnestDefoe\Kiosk\Event;
 
-use Ernestdefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Model\Purchase;
 
 class PurchaseEnded
 {

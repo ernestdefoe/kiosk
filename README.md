@@ -171,7 +171,7 @@ Other extensions can make their things sellable by registering an unlock type, a
 
 ```php
 // extend.php
-new \Ernestdefoe\Kiosk\Extend\UnlockType('my-thing', MyThingUnlock::class),
+new \ErnestDefoe\Kiosk\Extend\UnlockType('my-thing', MyThingUnlock::class),
 ```
 
 ```js

@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api\Admin;
+namespace ErnestDefoe\Kiosk\Api\Admin;
 
-use Ernestdefoe\Kiosk\Api\Concerns;
-use Ernestdefoe\Kiosk\Model\Product;
-use Ernestdefoe\Kiosk\Service\PaidTags;
-use Ernestdefoe\Kiosk\Service\Presenter;
-use Ernestdefoe\Kiosk\Service\ProductSaver;
+use ErnestDefoe\Kiosk\Api\Concerns;
+use ErnestDefoe\Kiosk\Model\Product;
+use ErnestDefoe\Kiosk\Service\PaidTags;
+use ErnestDefoe\Kiosk\Service\Presenter;
+use ErnestDefoe\Kiosk\Service\ProductSaver;
 use Laminas\Diactoros\Response\EmptyResponse;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -49,9 +49,9 @@ class ProductsController implements RequestHandlerInterface
         } elseif ($method === 'DELETE') {
             Product::query()->findOrFail($this->routeId($request))->delete();
             $this->paidTags->forget();
-            resolve(\Ernestdefoe\Kiosk\Service\Gate::class)->forget();
-            resolve(\Ernestdefoe\Kiosk\Service\Credits::class)->forget();
-            resolve(\Ernestdefoe\Kiosk\Service\Ads::class)->forget();
+            resolve(\ErnestDefoe\Kiosk\Service\Gate::class)->forget();
+            resolve(\ErnestDefoe\Kiosk\Service\Credits::class)->forget();
+            resolve(\ErnestDefoe\Kiosk\Service\Ads::class)->forget();
 
             return new EmptyResponse(204);
         }

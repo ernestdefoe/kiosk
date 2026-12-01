@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Service;
+namespace ErnestDefoe\Kiosk\Service;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Model\Coupon;
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Provider\Providers;
+use ErnestDefoe\Kiosk\Model\Coupon;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Provider\Providers;
 use Flarum\Foundation\ValidationException;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\TranslatorInterface;
@@ -97,7 +97,7 @@ class Checkout
         // A member's listing: the buyer pays the seller, into the seller's
         // own account with this provider. No forum coupons on their money.
         if ($product->seller_id) {
-            $sellers = resolve(\Ernestdefoe\Kiosk\Seller\Sellers::class);
+            $sellers = resolve(\ErnestDefoe\Kiosk\Seller\Sellers::class);
             $seller = User::query()->find($product->seller_id);
             if (! $seller || ! $sellers->maySell($seller)) {
                 throw $this->error('unavailable');
@@ -114,7 +114,7 @@ class Checkout
 
         // The forum's own currency means nothing to PayPal, Stripe or a crypto
         // processor: only a bank transfer can take it.
-        $knownOnlyHere = $this->currency->isCustom($price->currency) && $provider?->key() !== \Ernestdefoe\Kiosk\Provider\Bank::KEY;
+        $knownOnlyHere = $this->currency->isCustom($price->currency) && $provider?->key() !== \ErnestDefoe\Kiosk\Provider\Bank::KEY;
         if (! $provider || ! $provider->isReady() || ! $provider->supports($price) || $knownOnlyHere) {
             throw $this->error('provider_unavailable');
         }
@@ -226,7 +226,7 @@ class Checkout
     }
 
     /** Where the buyer may be sent: https, and for a member's BTCPay only their own server. */
-    private static function safeLink(string $link, ?\Ernestdefoe\Kiosk\Seller\Account $account): bool
+    private static function safeLink(string $link, ?\ErnestDefoe\Kiosk\Seller\Account $account): bool
     {
         $parts = parse_url($link);
         if (! is_array($parts) || strtolower($parts['scheme'] ?? '') !== 'https' || empty($parts['host']) || preg_match('/[\x00-\x20]/', $link)) {
@@ -246,7 +246,7 @@ class Checkout
      *
      * @param mixed $context
      */
-    private function applyContext(Purchase $purchase, \Ernestdefoe\Kiosk\Model\Product $product, mixed $context): void
+    private function applyContext(Purchase $purchase, \ErnestDefoe\Kiosk\Model\Product $product, mixed $context): void
     {
         $tipTags = $product->unlocks()->where('type', 'tip')->pluck('target_id')->map(fn ($v) => (int) $v)->all();
 
@@ -257,7 +257,7 @@ class Checkout
         $id = (int) (is_array($context) ? ($context['id'] ?? 0) : 0);
         $discussion = $id ? \Flarum\Discussion\Discussion::query()->whereVisibleTo(User::query()->findOrFail($purchase->user_id))->find($id) : null;
 
-        if (! $discussion || ! array_intersect($tipTags, resolve(\Ernestdefoe\Kiosk\Service\Gate::class)->tagsOf((int) $discussion->id))) {
+        if (! $discussion || ! array_intersect($tipTags, resolve(\ErnestDefoe\Kiosk\Service\Gate::class)->tagsOf((int) $discussion->id))) {
             throw $this->error('tip_target');
         }
 

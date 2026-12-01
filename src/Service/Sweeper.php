@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Service;
+namespace ErnestDefoe\Kiosk\Service;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Model\Price;
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Provider\Providers;
+use ErnestDefoe\Kiosk\Model\Price;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Provider\Providers;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -48,7 +48,7 @@ class Sweeper
         // A bank transfer is only pending while Mark paid opens it.
         $abandoned = Purchase::query()
             ->where('status', Purchase::PENDING)
-            ->where('provider', '!=', \Ernestdefoe\Kiosk\Provider\Bank::KEY)
+            ->where('provider', '!=', \ErnestDefoe\Kiosk\Provider\Bank::KEY)
             ->where('created_at', '<', $now->copy()->subHours(self::ABANDONED_HOURS))
             ->where(fn ($q) => $q->whereNotIn('provider', ['btcpay', 'nowpayments'])->orWhere('created_at', '<', $now->copy()->subHours(48)))
             ->limit(500)->get(['id', 'coupon_code']);
@@ -57,7 +57,7 @@ class Sweeper
             // Only the row that really expired gives its coupon use back.
             if (Purchase::query()->whereKey($purchase->id)->where('status', Purchase::PENDING)->update(['status' => Purchase::EXPIRED, 'updated_at' => $now])) {
                 $out['expired']++;
-                \Ernestdefoe\Kiosk\Model\Coupon::release($purchase->coupon_code);
+                \ErnestDefoe\Kiosk\Model\Coupon::release($purchase->coupon_code);
             }
         }
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Notification;
+namespace ErnestDefoe\Kiosk\Notification;
 
-use Ernestdefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Model\Purchase;
 use Flarum\Database\AbstractModel;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\Notification\AlertableInterface;
@@ -79,7 +79,7 @@ class PurchaseBlueprint implements BlueprintInterface, AlertableInterface, Maila
                 '{product}' => $p->product_name,
                 '{number}' => $p->number,
                 // resolve(): blueprints are built with `new` (see howToPay).
-                '{amount}' => resolve(\Ernestdefoe\Kiosk\Service\Currency::class)->format($p->amount_cents, $p->currency),
+                '{amount}' => resolve(\ErnestDefoe\Kiosk\Service\Currency::class)->format($p->amount_cents, $p->currency),
                 '{until}' => $p->period_end ? $p->period_end->toFormattedDateString() : '',
             ],
         ];
@@ -105,12 +105,12 @@ class PurchaseBlueprint implements BlueprintInterface, AlertableInterface, Maila
         // serialized into the mail queue. Reading the account here, as the
         // email is written, keeps a seller's sealed details out of the queue.
         $p = $this->purchase;
-        $bank = resolve(\Ernestdefoe\Kiosk\Provider\Providers::class)->forPurchase($p);
+        $bank = resolve(\ErnestDefoe\Kiosk\Provider\Providers::class)->forPurchase($p);
 
         return [$params + [
             '{reference}' => (string) $p->provider_ref,
             '{deadline}' => $p->expires_at ? (string) resolve(TranslatorInterface::class)->trans('ernestdefoe-kiosk.forum.transfer.expires', ['{date}' => $p->expires_at->toFormattedDateString()]) : '',
             '{order_url}' => resolve(\Flarum\Http\UrlGenerator::class)->to('forum')->route('kiosk.return', ['number' => $p->number]),
-        ], $bank instanceof \Ernestdefoe\Kiosk\Provider\Bank ? $bank->payTo() : ['details' => '', 'instructions' => '']];
+        ], $bank instanceof \ErnestDefoe\Kiosk\Provider\Bank ? $bank->payTo() : ['details' => '', 'instructions' => '']];
     }
 }

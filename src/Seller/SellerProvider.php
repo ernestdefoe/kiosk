@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Seller;
+namespace ErnestDefoe\Kiosk\Seller;
 
 /**
  * A provider that can take money into a member's own account as well as the

@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Provider;
+namespace ErnestDefoe\Kiosk\Provider;
 
-use Ernestdefoe\Kiosk\Model\Purchase;
-use Ernestdefoe\Kiosk\Seller\Account;
-use Ernestdefoe\Kiosk\Seller\SellerProvider;
+use ErnestDefoe\Kiosk\Model\Purchase;
+use ErnestDefoe\Kiosk\Seller\Account;
+use ErnestDefoe\Kiosk\Seller\SellerProvider;
 use Illuminate\Contracts\Container\Container;
 
 /** The payment providers this forum can use, by key. */

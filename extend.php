@@ -11,19 +11,19 @@
  * ledger here is the record.
  */
 
-use Ernestdefoe\Kiosk\Api;
-use Ernestdefoe\Kiosk\Console\SweepCommand;
-use Ernestdefoe\Kiosk\Content;
-use Ernestdefoe\Kiosk\Extend as Kiosk;
-use Ernestdefoe\Kiosk\KioskServiceProvider;
-use Ernestdefoe\Kiosk\Listener\HideSecrets;
-use Ernestdefoe\Kiosk\Notification\PurchaseBlueprint;
-use Ernestdefoe\Kiosk\Provider\PayPal;
-use Ernestdefoe\Kiosk\Provider\Stripe;
-use Ernestdefoe\Kiosk\Service\Access;
-use Ernestdefoe\Kiosk\Service\PaidTags;
-use Ernestdefoe\Kiosk\Unlock\GroupUnlock;
-use Ernestdefoe\Kiosk\Unlock\TagUnlock;
+use ErnestDefoe\Kiosk\Api;
+use ErnestDefoe\Kiosk\Console\SweepCommand;
+use ErnestDefoe\Kiosk\Content;
+use ErnestDefoe\Kiosk\Extend as Kiosk;
+use ErnestDefoe\Kiosk\KioskServiceProvider;
+use ErnestDefoe\Kiosk\Listener\HideSecrets;
+use ErnestDefoe\Kiosk\Notification\PurchaseBlueprint;
+use ErnestDefoe\Kiosk\Provider\PayPal;
+use ErnestDefoe\Kiosk\Provider\Stripe;
+use ErnestDefoe\Kiosk\Service\Access;
+use ErnestDefoe\Kiosk\Service\PaidTags;
+use ErnestDefoe\Kiosk\Unlock\GroupUnlock;
+use ErnestDefoe\Kiosk\Unlock\TagUnlock;
 use Flarum\Api\Context;
 use Flarum\Api\Resource\ForumResource;
 use Flarum\Api\Schema;
@@ -56,9 +56,9 @@ return [
     (new Extend\ServiceProvider())->register(KioskServiceProvider::class),
 
     new Kiosk\UnlockType('group', GroupUnlock::class),
-    new Kiosk\UnlockType('discussion', \Ernestdefoe\Kiosk\Unlock\DiscussionUnlock::class),
+    new Kiosk\UnlockType('discussion', \ErnestDefoe\Kiosk\Unlock\DiscussionUnlock::class),
     // "No ads", for any product to include. See Service\Ads.
-    new Kiosk\UnlockType('ads', \Ernestdefoe\Kiosk\Unlock\AdFreeUnlock::class),
+    new Kiosk\UnlockType('ads', \ErnestDefoe\Kiosk\Unlock\AdFreeUnlock::class),
 
     // The admin's ads: the ones this visitor may see ride in the forum
     // payload (cached; no query), so a page never waits on a second request.
@@ -66,83 +66,83 @@ return [
         ->fields(fn () => [
             // The "Selling" link in the store and on the profile: a member allowed to sell.
             Schema\Boolean::make('kioskCanSell')
-                ->get(fn ($forum, \Flarum\Api\Context $context) => resolve(\Ernestdefoe\Kiosk\Seller\Sellers::class)->maySell($context->getActor())),
+                ->get(fn ($forum, \Flarum\Api\Context $context) => resolve(\ErnestDefoe\Kiosk\Seller\Sellers::class)->maySell($context->getActor())),
             // The forum's own currency, for js/src/common/money.ts (null when none): one small object.
             Schema\Arr::make('kioskCustomCurrency')
                 ->nullable()
-                ->get(fn () => resolve(\Ernestdefoe\Kiosk\Service\Currency::class)->custom()),
+                ->get(fn () => resolve(\ErnestDefoe\Kiosk\Service\Currency::class)->custom()),
             Schema\Arr::make('kioskAds')
-                ->get(fn ($forum, Context $context) => resolve(\Ernestdefoe\Kiosk\Service\Ads::class)->forActor($context->getActor())),
+                ->get(fn ($forum, Context $context) => resolve(\ErnestDefoe\Kiosk\Service\Ads::class)->forActor($context->getActor())),
             Schema\Str::make('kioskAdFreeProduct')
                 ->nullable()
-                ->get(fn ($forum, Context $context) => resolve(\Ernestdefoe\Kiosk\Service\Ads::class)->offer($context->getActor())),
+                ->get(fn ($forum, Context $context) => resolve(\ErnestDefoe\Kiosk\Service\Ads::class)->offer($context->getActor())),
         ]),
 
-    (new Extend\Event())->listen(\Flarum\Discussion\Event\Started::class, \Ernestdefoe\Kiosk\Listener\SpendPostingCredit::class),
+    (new Extend\Event())->listen(\Flarum\Discussion\Event\Started::class, \ErnestDefoe\Kiosk\Listener\SpendPostingCredit::class),
 
     // Paid discussions (in a teaser tag, or sold one by one): replies are left
     // out of every post query, the first post renders as a faded excerpt, and
     // replying takes having bought it. See Service\Gate.
-    (new Extend\ModelVisibility(\Flarum\Post\Post::class))->scope(\Ernestdefoe\Kiosk\Access\ScopePostVisibility::class),
-    (new Extend\Formatter())->render(\Ernestdefoe\Kiosk\Formatter\TeaseContent::class),
-    (new Extend\Policy())->modelPolicy(\Flarum\Discussion\Discussion::class, \Ernestdefoe\Kiosk\Access\DiscussionPolicy::class),
+    (new Extend\ModelVisibility(\Flarum\Post\Post::class))->scope(\ErnestDefoe\Kiosk\Access\ScopePostVisibility::class),
+    (new Extend\Formatter())->render(\ErnestDefoe\Kiosk\Formatter\TeaseContent::class),
+    (new Extend\Policy())->modelPolicy(\Flarum\Discussion\Discussion::class, \ErnestDefoe\Kiosk\Access\DiscussionPolicy::class),
     (new Extend\ApiResource(\Flarum\Api\Resource\PostResource::class))
         // 🚨 A page of posts from many discussions: their tags in one query.
-        ->endpoint('index', fn ($endpoint) => $endpoint->beforeSerialization(fn (Context $context, array $results) => resolve(\Ernestdefoe\Kiosk\Service\Gate::class)->prime($results['models'], 'discussion_id')))
+        ->endpoint('index', fn ($endpoint) => $endpoint->beforeSerialization(fn (Context $context, array $results) => resolve(\ErnestDefoe\Kiosk\Service\Gate::class)->prime($results['models'], 'discussion_id')))
         ->fields(fn () => [
             Schema\Boolean::make('kioskLocked')
                 ->get(fn ($post, Context $context) => (int) $post->number === 1 && $post->discussion_id
-                    && resolve(\Ernestdefoe\Kiosk\Service\Gate::class)->isLocked($context->getActor(), (int) $post->discussion_id, $post->user_id ? (int) $post->user_id : null)),
+                    && resolve(\ErnestDefoe\Kiosk\Service\Gate::class)->isLocked($context->getActor(), (int) $post->discussion_id, $post->user_id ? (int) $post->user_id : null)),
         ]),
     (new Extend\ApiResource(\Flarum\Api\Resource\DiscussionResource::class))
         ->endpoint('index', fn ($endpoint) => $endpoint->before(function (Context $context): void {
             if (trim((string) ($context->request->getQueryParams()['filter']['q'] ?? '')) !== '') {
-                resolve(\Ernestdefoe\Kiosk\Service\Gate::class)->searching = true;
+                resolve(\ErnestDefoe\Kiosk\Service\Gate::class)->searching = true;
             }
         })->after(function (Context $context, mixed $data) {
-            resolve(\Ernestdefoe\Kiosk\Service\Gate::class)->searching = false;
+            resolve(\ErnestDefoe\Kiosk\Service\Gate::class)->searching = false;
 
             return $data;
         }))
-        ->endpoint('index', fn ($endpoint) => $endpoint->beforeSerialization(fn (Context $context, array $results) => resolve(\Ernestdefoe\Kiosk\Service\Gate::class)->prime($results['models'], 'id')))
+        ->endpoint('index', fn ($endpoint) => $endpoint->beforeSerialization(fn (Context $context, array $results) => resolve(\ErnestDefoe\Kiosk\Service\Gate::class)->prime($results['models'], 'id')))
         ->fields(fn () => [
             Schema\Boolean::make('kioskLocked')
                 // Lists load tags already: the gate uses them, saving a lookup per row.
-                ->get(fn ($discussion, Context $context) => resolve(\Ernestdefoe\Kiosk\Service\Gate::class)->isDiscussionLocked($context->getActor(), $discussion)),
+                ->get(fn ($discussion, Context $context) => resolve(\ErnestDefoe\Kiosk\Service\Gate::class)->isDiscussionLocked($context->getActor(), $discussion)),
             // The author's bump credits for it. Only asked of the author's own
             // discussions, from what they hold (no query).
             Schema\Integer::make('kioskBumps')
                 ->visible(fn ($discussion, Context $context) => ! $context->getActor()->isGuest() && (int) $discussion->user_id === (int) $context->getActor()->id)
                 ->get(function ($discussion, Context $context) {
-                    $credits = resolve(\Ernestdefoe\Kiosk\Service\Credits::class);
+                    $credits = resolve(\ErnestDefoe\Kiosk\Service\Credits::class);
                     if (! $credits->tags()['bump']) {
                         return 0;
                     }
                     $tags = $discussion->relationLoaded('tags')
                         ? $discussion->tags->pluck('id')->map(fn ($v) => (int) $v)->all()
-                        : resolve(\Ernestdefoe\Kiosk\Service\Gate::class)->tagsOf((int) $discussion->id);
+                        : resolve(\ErnestDefoe\Kiosk\Service\Gate::class)->tagsOf((int) $discussion->id);
 
                     return $credits->bumpsFor($context->getActor(), $tags);
                 }),
         ]),
     new Kiosk\Provider('paypal', PayPal::class),
     new Kiosk\Provider('stripe', Stripe::class),
-    new Kiosk\Provider('btcpay', \Ernestdefoe\Kiosk\Provider\BTCPay::class),
-    new Kiosk\Provider('nowpayments', \Ernestdefoe\Kiosk\Provider\NOWPayments::class),
+    new Kiosk\Provider('btcpay', \ErnestDefoe\Kiosk\Provider\BTCPay::class),
+    new Kiosk\Provider('nowpayments', \ErnestDefoe\Kiosk\Provider\NOWPayments::class),
     // Manual bank transfer: the order waits until someone sees the money arrive.
-    new Kiosk\Provider('bank', \Ernestdefoe\Kiosk\Provider\Bank::class),
+    new Kiosk\Provider('bank', \ErnestDefoe\Kiosk\Provider\Bank::class),
 
     // Buyers' proofs of payment: under storage/, never served from the web root.
     (new Extend\Filesystem())->disk('ernestdefoe-kiosk-proofs', fn (\Flarum\Foundation\Paths $paths) => ['root' => $paths->storage.'/kiosk/proofs']),
 
     (new Extend\Conditional())->whenExtensionEnabled('flarum-tags', fn () => [
         new Kiosk\UnlockType('tag', TagUnlock::class),
-        (new Extend\Event())->listen(\Flarum\Tags\Event\DiscussionWasTagged::class, \Ernestdefoe\Kiosk\Listener\SpendCreditOnRetag::class),
+        (new Extend\Event())->listen(\Flarum\Tags\Event\DiscussionWasTagged::class, \ErnestDefoe\Kiosk\Listener\SpendCreditOnRetag::class),
         // Paid actions in a tag: posting (credits or a pass), bumping, tipping.
-        new Kiosk\UnlockType('post', \Ernestdefoe\Kiosk\Unlock\PostInTagUnlock::class),
-        new Kiosk\UnlockType('bump', \Ernestdefoe\Kiosk\Unlock\BumpUnlock::class),
-        new Kiosk\UnlockType('tip', \Ernestdefoe\Kiosk\Unlock\TipUnlock::class),
-        (new Extend\Policy())->modelPolicy(\Flarum\Tags\Tag::class, \Ernestdefoe\Kiosk\Access\TagPolicy::class),
+        new Kiosk\UnlockType('post', \ErnestDefoe\Kiosk\Unlock\PostInTagUnlock::class),
+        new Kiosk\UnlockType('bump', \ErnestDefoe\Kiosk\Unlock\BumpUnlock::class),
+        new Kiosk\UnlockType('tip', \ErnestDefoe\Kiosk\Unlock\TipUnlock::class),
+        (new Extend\Policy())->modelPolicy(\Flarum\Tags\Tag::class, \ErnestDefoe\Kiosk\Access\TagPolicy::class),
 
         // A shared link to a paid tag shows how to join instead of "not found".
         (new Extend\Frontend('forum'))
@@ -157,9 +157,9 @@ return [
                 // Tags where posting is paid and this visitor can't post yet; and where
                 // bumps and tips are sold. Cached lists and Access: no query.
                 Schema\Arr::make('kioskPostTags')
-                    ->get(fn ($forum, Context $context) => resolve(\Ernestdefoe\Kiosk\Service\Credits::class)->postLockedTags($context->getActor())),
+                    ->get(fn ($forum, Context $context) => resolve(\ErnestDefoe\Kiosk\Service\Credits::class)->postLockedTags($context->getActor())),
                 Schema\Arr::make('kioskTipTags')
-                    ->get(fn () => resolve(\Ernestdefoe\Kiosk\Service\Credits::class)->tags()['tip']),
+                    ->get(fn () => resolve(\ErnestDefoe\Kiosk\Service\Credits::class)->tags()['tip']),
             ]),
     ]),
 
@@ -241,14 +241,14 @@ return [
     new Extend\ApiResource(Api\Resource\PurchaseResource::class),
 
     (new Extend\Notification())->type(PurchaseBlueprint::class, ['alert', 'email'])
-        ->beforeSending(\Ernestdefoe\Kiosk\Listener\WithholdPaidPosts::class),
+        ->beforeSending(\ErnestDefoe\Kiosk\Listener\WithholdPaidPosts::class),
 
     (new Extend\Event())->listen(Deserializing::class, HideSecrets::class),
-    (new Extend\Event())->listen(\Flarum\Settings\Event\Saving::class, \Ernestdefoe\Kiosk\Listener\ValidateCustomCurrency::class),
+    (new Extend\Event())->listen(\Flarum\Settings\Event\Saving::class, \ErnestDefoe\Kiosk\Listener\ValidateCustomCurrency::class),
 
     (new Extend\Console())
         ->command(SweepCommand::class)
-        ->command(\Ernestdefoe\Kiosk\Console\ImportFloxumCommand::class)
+        ->command(\ErnestDefoe\Kiosk\Console\ImportFloxumCommand::class)
         ->schedule(SweepCommand::class, function (\Illuminate\Console\Scheduling\Event $event): void {
             $event->everyTenMinutes()->withoutOverlapping();
         }),

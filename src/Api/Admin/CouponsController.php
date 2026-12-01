@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api\Admin;
+namespace ErnestDefoe\Kiosk\Api\Admin;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Api\Concerns;
-use Ernestdefoe\Kiosk\Model\Coupon;
+use ErnestDefoe\Kiosk\Api\Concerns;
+use ErnestDefoe\Kiosk\Model\Coupon;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -23,7 +23,7 @@ class CouponsController implements RequestHandlerInterface
 {
     use Concerns;
 
-    public function __construct(private TranslatorInterface $translator, private \Ernestdefoe\Kiosk\Service\Currency $money)
+    public function __construct(private TranslatorInterface $translator, private \ErnestDefoe\Kiosk\Service\Currency $money)
     {
     }
 

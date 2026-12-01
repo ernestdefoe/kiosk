@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api\Transfer;
+namespace ErnestDefoe\Kiosk\Api\Transfer;
 
-use Ernestdefoe\Kiosk\Service\Presenter;
-use Ernestdefoe\Kiosk\Service\Transfers;
+use ErnestDefoe\Kiosk\Service\Presenter;
+use ErnestDefoe\Kiosk\Service\Transfers;
 use Flarum\Locale\TranslatorInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;

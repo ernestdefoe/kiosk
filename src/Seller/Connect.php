@@ -1,13 +1,13 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Seller;
+namespace ErnestDefoe\Kiosk\Seller;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Provider\BTCPay;
-use Ernestdefoe\Kiosk\Provider\NOWPayments;
-use Ernestdefoe\Kiosk\Provider\PayPal;
-use Ernestdefoe\Kiosk\Provider\Providers;
-use Ernestdefoe\Kiosk\Provider\Stripe;
+use ErnestDefoe\Kiosk\Provider\BTCPay;
+use ErnestDefoe\Kiosk\Provider\NOWPayments;
+use ErnestDefoe\Kiosk\Provider\PayPal;
+use ErnestDefoe\Kiosk\Provider\Providers;
+use ErnestDefoe\Kiosk\Provider\Stripe;
 use Flarum\Foundation\ValidationException;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\TranslatorInterface;
@@ -223,15 +223,15 @@ class Connect
 
         // Live subscriptions renew through this account: keep it until they end,
         // or their buyers couldn't cancel and nobody could refund.
-        if (\Ernestdefoe\Kiosk\Model\Purchase::query()->whereIn('seller_account_id', $accounts->pluck('id'))
-            ->where('kind', \Ernestdefoe\Kiosk\Model\Price::RECURRING)
-            ->whereIn('status', [\Ernestdefoe\Kiosk\Model\Purchase::ACTIVE, \Ernestdefoe\Kiosk\Model\Purchase::CANCELED])->exists()) {
+        if (\ErnestDefoe\Kiosk\Model\Purchase::query()->whereIn('seller_account_id', $accounts->pluck('id'))
+            ->where('kind', \ErnestDefoe\Kiosk\Model\Price::RECURRING)
+            ->whereIn('status', [\ErnestDefoe\Kiosk\Model\Purchase::ACTIVE, \ErnestDefoe\Kiosk\Model\Purchase::CANCELED])->exists()) {
             throw $this->invalid('provider', 'has_subscriptions');
         }
 
         // Buyers are paying into it now: settle those orders first.
-        if (\Ernestdefoe\Kiosk\Model\Purchase::query()->whereIn('seller_account_id', $accounts->pluck('id'))
-            ->where('status', \Ernestdefoe\Kiosk\Model\Purchase::AWAITING)->exists()) {
+        if (\ErnestDefoe\Kiosk\Model\Purchase::query()->whereIn('seller_account_id', $accounts->pluck('id'))
+            ->where('status', \ErnestDefoe\Kiosk\Model\Purchase::AWAITING)->exists()) {
             throw $this->invalid('provider', 'has_transfers');
         }
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Unlock;
+namespace ErnestDefoe\Kiosk\Unlock;
 
 /** Posting in a tag: a single listing (one-time price) or a posting pass (a set time or renewing). */
 class PostInTagUnlock extends TagCreditUnlock

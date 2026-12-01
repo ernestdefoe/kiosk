@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Tests\integration;
+namespace ErnestDefoe\Kiosk\Tests\integration;
 
 use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\RequestInterface;

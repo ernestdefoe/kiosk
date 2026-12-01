@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Api\Admin;
+namespace ErnestDefoe\Kiosk\Api\Admin;
 
-use Ernestdefoe\Kiosk\Api\Concerns;
-use Ernestdefoe\Kiosk\Api\WebhookController;
-use Ernestdefoe\Kiosk\Model\WebhookEvent;
-use Ernestdefoe\Kiosk\Provider\Providers;
-use Ernestdefoe\Kiosk\Provider\WebhookProvider;
+use ErnestDefoe\Kiosk\Api\Concerns;
+use ErnestDefoe\Kiosk\Api\WebhookController;
+use ErnestDefoe\Kiosk\Model\WebhookEvent;
+use ErnestDefoe\Kiosk\Provider\Providers;
+use ErnestDefoe\Kiosk\Provider\WebhookProvider;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -28,7 +28,7 @@ class WebhooksController implements RequestHandlerInterface
 
         if ($request->getMethod() === 'POST') {
             $row = WebhookEvent::query()->findOrFail($this->routeId($request));
-            $account = $row->account_id ? \Ernestdefoe\Kiosk\Seller\Account::query()->find($row->account_id) : null;
+            $account = $row->account_id ? \ErnestDefoe\Kiosk\Seller\Account::query()->find($row->account_id) : null;
             $provider = $account ? $this->providers->forAccount($account) : ($row->account_id ? null : $this->providers->get($row->provider));
             if ($provider instanceof WebhookProvider) {
                 WebhookController::process($row, $provider, $this->log);

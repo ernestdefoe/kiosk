@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Tests\integration\api;
+namespace ErnestDefoe\Kiosk\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Kiosk\Tests\integration\KioskTestCase;
+use ErnestDefoe\Kiosk\Tests\integration\KioskTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 /** Buying a one-off and a fixed-term price with PayPal Orders. */
@@ -129,7 +129,7 @@ class OneOffTest extends KioskTestCase
         // Without a sweep, the group's permissions are gone already…
         $this->assertNotContains(self::GOLD, $this->permissionGroups(self::BUYER));
         // …and the sweep removes the membership Kiosk added, not the manual one.
-        $this->app()->getContainer()->make(\Ernestdefoe\Kiosk\Service\Sweeper::class)->run();
+        $this->app()->getContainer()->make(\ErnestDefoe\Kiosk\Service\Sweeper::class)->run();
         Carbon::setTestNow();
 
         $this->assertFalse($this->inGold(self::BUYER));
@@ -145,7 +145,7 @@ class OneOffTest extends KioskTestCase
     private function permissionGroups(int $userId): array
     {
         $this->boot();
-        $access = $this->app()->getContainer()->make(\Ernestdefoe\Kiosk\Service\Access::class);
+        $access = $this->app()->getContainer()->make(\ErnestDefoe\Kiosk\Service\Access::class);
         $access->forget($userId);
 
         return \Flarum\User\User::query()->find($userId)->permissionGroupIds();

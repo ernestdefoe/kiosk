@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Kiosk\Access;
+namespace ErnestDefoe\Kiosk\Access;
 
-use Ernestdefoe\Kiosk\Service\Gate;
+use ErnestDefoe\Kiosk\Service\Gate;
 use Flarum\Tags\Tag;
 use Flarum\User\Access\AbstractPolicy;
 use Flarum\User\User;
@@ -13,7 +13,7 @@ use Flarum\User\User;
  */
 class TagPolicy extends AbstractPolicy
 {
-    public function __construct(private Gate $gate, private \Ernestdefoe\Kiosk\Service\Credits $credits)
+    public function __construct(private Gate $gate, private \ErnestDefoe\Kiosk\Service\Credits $credits)
     {
     }
 
