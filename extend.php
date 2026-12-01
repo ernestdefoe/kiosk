@@ -282,4 +282,11 @@ return [
         ->serializeToForum('kioskAdsEveryPosts', 'ernestdefoe-kiosk.ads_every_posts', 'intval')
         ->serializeToForum('kioskAdsEveryDiscussions', 'ernestdefoe-kiosk.ads_every_discussions', 'intval')
         ->serializeToForum('kioskAdsLabel', 'ernestdefoe-kiosk.ads_label', 'boolval'),
+
+    // Listeners written for the old Ernestdefoe\Kiosk\ spelling (before 1.5.2) still hear each event once.
+    (new \Flarum\Extend\Event())
+        ->listen(\ErnestDefoe\Kiosk\Event\PurchaseActivated::class, \ErnestDefoe\Kiosk\Listener\OldEventNames::class)
+        ->listen(\ErnestDefoe\Kiosk\Event\PurchaseCanceled::class, \ErnestDefoe\Kiosk\Listener\OldEventNames::class)
+        ->listen(\ErnestDefoe\Kiosk\Event\PurchaseEnded::class, \ErnestDefoe\Kiosk\Listener\OldEventNames::class)
+        ->listen(\ErnestDefoe\Kiosk\Event\PurchaseRenewed::class, \ErnestDefoe\Kiosk\Listener\OldEventNames::class),
 ];
