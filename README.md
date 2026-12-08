@@ -180,6 +180,13 @@ const LockedNotice = flarum.reg.get('ernestdefoe-kiosk', 'forum/components/Locke
 
 See `src/Unlock/UnlockType.php` for the interface, and Syllabus, Atrium or Social Groups for working examples.
 
+An extension that decides itself when posting in a tag takes a credit (Pacer charges only past a member's free limit) registers those tags as metered. In metered tags Kiosk neither locks posting nor spends a credit on its own; the extension reads `Credits::holding()` and calls `Credits::spend()` when it needs to:
+
+```php
+// extend.php, inside Extend\Conditional()->whenExtensionEnabled('ernestdefoe-kiosk', …)
+new \ErnestDefoe\Kiosk\Extend\MeteredPosting(MyMeteredTags::class), // invokable, returns tag ids
+```
+
 ## Troubleshooting
 
 - **The checklist says the scheduler isn't running.** Add the crontab line above. Without it, renewal reminders aren't sent, and abandoned checkouts and missed notifications are tidied up only when someone visits.

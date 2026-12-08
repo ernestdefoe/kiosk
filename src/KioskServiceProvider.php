@@ -14,6 +14,8 @@ class KioskServiceProvider extends AbstractServiceProvider
     {
         $this->container->singleton('kiosk.unlock_types', fn () => []);
         $this->container->singleton('kiosk.providers', fn () => []);
+        // Extend\MeteredPosting: tags another extension meters (see Credits::metered).
+        $this->container->singleton('kiosk.metered_posting', fn () => []);
 
         $this->container->singleton(Registry::class, fn (Container $c) => new Registry($c, $c->make('kiosk.unlock_types')));
         $this->container->singleton(Providers::class, fn (Container $c) => new Providers($c, $c->make('kiosk.providers')));

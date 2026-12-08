@@ -7,6 +7,7 @@ use ErnestDefoe\Kiosk\Model\Entitlement;
 use ErnestDefoe\Kiosk\Model\Price;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
+use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\ConnectionInterface;
 
 /**
@@ -24,8 +25,64 @@ class Credits
     /** @var array<string, list<int>>|null kind => tag ids with an active product */
     private ?array $tags = null;
 
-    public function __construct(private ConnectionInterface $db, private Cache $cache, private Access $access, private Gate $gate)
+    /** @var list<int>|null tags another extension meters (Extend\MeteredPosting) */
+    private ?array $metered = null;
+
+    public function __construct(private ConnectionInterface $db, private Cache $cache, private Access $access, private Gate $gate, private Container $container)
     {
+    }
+
+    /**
+     * Tags where another extension decides when posting takes a credit (Extend\MeteredPosting).
+     * Kiosk neither locks posting there nor spends a credit on its own.
+     *
+     * @return list<int>
+     */
+    public function metered(): array
+    {
+        if ($this->metered === null) {
+            $ids = [];
+            foreach ($this->container->make('kiosk.metered_posting') as $class) {
+                array_push($ids, ...array_map('intval', ($this->container->make($class))()));
+            }
+            $this->metered = array_values(array_unique($ids));
+        }
+
+        return $this->metered;
+    }
+
+    /**
+     * What a member holds for posting (or another kind) in each of these tags: one-time credits,
+     * and whether a pass (a set time or renewing) covers it. One query for any number of tags;
+     * none when they hold nothing there. Tags they hold nothing for are left out.
+     *
+     * @param list<int> $tagIds
+     * @return array<int, array{credits: int, pass: bool}> tag id => what they hold
+     */
+    public function holding(User $actor, string $kind, array $tagIds): array
+    {
+        if ($actor->isGuest() || ! array_intersect($this->access->ids($actor, $kind), $tagIds)) {
+            return [];
+        }
+
+        $out = [];
+        foreach (Entitlement::query()->live()
+            ->where('kiosk_entitlements.user_id', $actor->id)
+            ->where('kiosk_entitlements.type', $kind)
+            ->whereIn('kiosk_entitlements.target_id', $tagIds)
+            ->join('kiosk_purchases', 'kiosk_purchases.id', '=', 'kiosk_entitlements.purchase_id')
+            ->toBase()
+            ->get(['kiosk_entitlements.target_id', 'kiosk_purchases.kind']) as $row) {
+            $held = $out[(int) $row->target_id] ?? ['credits' => 0, 'pass' => false];
+            if ($row->kind === Price::ONE_OFF) {
+                $held['credits']++;
+            } else {
+                $held['pass'] = true;
+            }
+            $out[(int) $row->target_id] = $held;
+        }
+
+        return $out;
     }
 
     /** @return array<string, list<int>> */
@@ -48,6 +105,7 @@ class Credits
     public function forget(): void
     {
         $this->tags = null;
+        $this->metered = null;
         $this->cache->forget(self::KEY);
     }
 
@@ -55,6 +113,7 @@ class Credits
     public function flush(): void
     {
         $this->tags = null;
+        $this->metered = null;
     }
 
     /** Tags where posting costs something and this person can't post right now. @return list<int> */
@@ -64,7 +123,7 @@ class Credits
             return [];
         }
 
-        return array_values(array_diff($this->tags()['post'], $this->access->ids($actor, 'post')));
+        return array_values(array_diff($this->tags()['post'], $this->access->ids($actor, 'post'), $this->metered()));
     }
 
     /** How many bumps this person has for a discussion with these tags. @param list<int> $tagIds */

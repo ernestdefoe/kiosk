@@ -18,7 +18,8 @@ class SpendPostingCredit
 
     public function handle(Started $event): void
     {
-        $paid = $this->credits->tags()['post'];
+        // Metered tags (Extend\MeteredPosting) spend through the extension that meters them.
+        $paid = array_values(array_diff($this->credits->tags()['post'], $this->credits->metered()));
         if (! $paid) {
             return;
         }
