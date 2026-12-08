@@ -23,7 +23,9 @@ export default class TransferPanel extends Component<TransferPanelAttrs> {
   file: File | null = null;
   note = '';
   busy: 'proof' | 'cancel' | null = null;
-  copied = false;
+  /** 'yes' after a copy, 'manual' when the browser refused and the reference is selected instead. */
+  copied: 'yes' | 'manual' | null = null;
+  copyTimer = 0;
 
   view() {
     const p = this.attrs.purchase;
@@ -46,11 +48,14 @@ export default class TransferPanel extends Component<TransferPanelAttrs> {
             <code className="KioskTransfer-reference">{tr.reference}</code>{' '}
             <Button
               className="Button Button--link KioskTransfer-copy"
-              icon={this.copied ? 'fas fa-check' : 'far fa-copy'}
-              onclick={() => this.copy(tr.reference)}
+              icon={this.copied === 'yes' ? 'fas fa-check' : 'far fa-copy'}
+              onclick={(e: MouseEvent) => this.copy(tr.reference, e)}
             >
-              {t(this.copied ? 'forum.transfer.copied' : 'forum.transfer.copy')}
+              {t(this.copied === 'yes' ? 'forum.transfer.copied' : 'forum.transfer.copy')}
             </Button>
+            <span className="KioskTransfer-copyStatus" role="status">
+              {this.copied === 'manual' ? t('forum.transfer.copy_manual') : null}
+            </span>
             <small className="helpText">{t('forum.transfer.reference_help')}</small>
           </dd>
         </dl>
@@ -112,11 +117,62 @@ export default class TransferPanel extends Component<TransferPanelAttrs> {
     );
   }
 
-  copy(text: string) {
-    navigator.clipboard?.writeText(text).then(() => {
-      this.copied = true;
+  onremove(vnode: Mithril.VnodeDOM<TransferPanelAttrs, this>) {
+    super.onremove(vnode);
+    clearTimeout(this.copyTimer);
+  }
+
+  /**
+   * 🚨 navigator.clipboard exists only on https (or localhost): on a plain
+   * http forum it is undefined, and the button used to do nothing at all.
+   * Fall back to a hidden textarea + execCommand('copy'); if the browser
+   * refuses that too, select the reference so Ctrl+C / long-press copies it.
+   */
+  copy(text: string, e: MouseEvent) {
+    const done = (ok: boolean) => {
+      this.copied = ok ? 'yes' : 'manual';
+      if (!ok) this.select((e.currentTarget as HTMLElement | null)?.parentElement?.querySelector('.KioskTransfer-reference'));
+      clearTimeout(this.copyTimer);
+      if (ok) this.copyTimer = window.setTimeout(() => ((this.copied = null), m.redraw()), 2500);
       m.redraw();
-    });
+    };
+
+    if (window.isSecureContext && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => done(true),
+        () => done(this.legacyCopy(text))
+      );
+    } else {
+      done(this.legacyCopy(text));
+    }
+  }
+
+  legacyCopy(text: string): boolean {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    area.remove();
+
+    return ok;
+  }
+
+  select(el: Element | null | undefined) {
+    if (!el) return;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const selection = window.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
   }
 
   send(e: SubmitEvent) {

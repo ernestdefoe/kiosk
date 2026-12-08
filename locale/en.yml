@@ -294,6 +294,7 @@ ernestdefoe-kiosk:
       reference_help: Put this reference on your transfer so it can be matched to your order.
       copy: Copy
       copied: Copied
+      copy_manual: "Your browser blocked copying. The reference is selected: press Ctrl+C (⌘C on a Mac) to copy it."
       expires: "Pay by {date}. After that the order is canceled."
       next: "When the money arrives, your order is marked paid and opens right away. We'll let you know."
       proof_title: Proof of payment (optional)

@@ -709,6 +709,15 @@ span.KioskChip,
 .KioskReturn p.KioskTransfer-instructions {
   white-space: pre-line;
 }
+.KioskTransfer-copyStatus {
+  display: block;
+  font-size: 13px;
+  color: var(--muted-color);
+
+  &:empty {
+    display: none;
+  }
+}
 code.KioskTransfer-reference {
   display: inline-block;
   padding: 2px 8px;
