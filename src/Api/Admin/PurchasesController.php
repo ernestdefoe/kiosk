@@ -6,6 +6,7 @@ use ErnestDefoe\Kiosk\Api\Concerns;
 use ErnestDefoe\Kiosk\Model\Product;
 use ErnestDefoe\Kiosk\Model\Purchase;
 use ErnestDefoe\Kiosk\Provider\Providers;
+use ErnestDefoe\Kiosk\Service\Deletions;
 use ErnestDefoe\Kiosk\Service\Fulfilment;
 use ErnestDefoe\Kiosk\Service\Presenter;
 use Flarum\Foundation\ValidationException;
@@ -21,6 +22,7 @@ use Psr\Http\Server\RequestHandlerInterface;
  * POST /kiosk/admin/purchases/{id}/cancel — stop renewing, keep the paid period
  * POST /kiosk/admin/purchases/{id}/end    — take access away now
  * POST /kiosk/admin/purchases/{id}/refund — give the money back and end it
+ * POST /kiosk/admin/purchases/delete {ids} — delete unfinished and refunded ones
  * POST /kiosk/admin/grants {user, productId, days} — give a product away.
  */
 class PurchasesController implements RequestHandlerInterface
@@ -34,16 +36,23 @@ class PurchasesController implements RequestHandlerInterface
         private Providers $providers,
         private Fulfilment $fulfilment,
         private TranslatorInterface $translator,
+        private Deletions $deletions,
     ) {
     }
 
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
-        $this->admin($request);
+        $actor = $this->admin($request);
         $route = (string) $request->getAttribute('routeName');
 
         if ($route === 'kiosk.admin.grants') {
             return $this->grant($this->body($request));
+        }
+
+        if ($route === 'kiosk.admin.purchases.delete') {
+            $ids = (array) ($this->body($request)['ids'] ?? []);
+
+            return new JsonResponse(['data' => ['deleted' => $this->deletions->delete($ids, $actor)]]);
         }
 
         if ($route !== 'kiosk.admin.purchases') {

@@ -42,6 +42,8 @@ export default class KioskPage extends ExtensionPage {
   purchasesNext: number | null = null;
   webhookRows: WebhookRow[] | null = null;
   filter = { q: '', status: '' };
+  /** Purchases ticked for deleting. */
+  picked = new Set<number>();
   busy: string | null = null;
   sortable = new Sortable<Product>(
     () => this.products || [],
@@ -94,6 +96,7 @@ export default class KioskPage extends ExtensionPage {
     const params: Record<string, unknown> = { q: this.filter.q, status: this.filter.status };
     if (more && this.purchasesNext) params.offset = this.purchasesNext;
     return api.purchases(params).then(({ data, meta }) => {
+      if (!more) this.picked.clear();
       this.purchases = more ? [...(this.purchases || []), ...data] : data;
       this.purchasesNext = meta.next;
       m.redraw();
@@ -407,14 +410,25 @@ export default class KioskPage extends ExtensionPage {
           <Button className="Button" icon="fas fa-gift" onclick={() => this.grant()}>
             {t('admin.purchases.grant')}
           </Button>
+          {this.picked.size ? (
+            <Button
+              className="Button Button--danger KioskToolbar-delete"
+              icon="fas fa-trash"
+              loading={this.busy === 'delete'}
+              onclick={() => this.deletePurchases([...this.picked])}
+            >
+              {t('admin.purchases.delete_selected', { count: this.picked.size })}
+            </Button>
+          ) : null}
         </div>
         {!this.purchases ? (
           <LoadingIndicator />
         ) : this.purchases.length ? (
-          <div className="KioskTableWrap">
+          <div className="KioskTableWrap KioskPurchases">
             <table className="KioskTable">
               <thead>
                 <tr>
+                  <th className="KioskTable-pick">{this.pickAll()}</th>
                   <th>{t('admin.purchases.member')}</th>
                   <th>{t('admin.purchases.product')}</th>
                   <th>{t('admin.purchases.status')}</th>
@@ -456,8 +470,21 @@ export default class KioskPage extends ExtensionPage {
     };
 
     return (
-      <tr>
-        <td>
+      <tr className={this.picked.has(p.id) ? 'is-picked' : ''}>
+        <td className="KioskTable-pick">
+          {p.canDelete ? (
+            <input
+              type="checkbox"
+              checked={this.picked.has(p.id)}
+              aria-label={extractText(t('admin.purchases.select', { product: p.productName }))}
+              onchange={(e: Event) => {
+                if ((e.target as HTMLInputElement).checked) this.picked.add(p.id);
+                else this.picked.delete(p.id);
+              }}
+            />
+          ) : null}
+        </td>
+        <td data-label={extractText(t('admin.purchases.member'))}>
           {p.user ? (
             <a href={app.forum.attribute<string>('baseUrl') + '/u/' + p.user.username} target="_blank" rel="noopener">
               {p.user.displayName}
@@ -466,16 +493,16 @@ export default class KioskPage extends ExtensionPage {
             '—'
           )}
         </td>
-        <td>
+        <td data-label={extractText(t('admin.purchases.product'))}>
           {p.productName}
           <small className="KioskTable-sub">{p.number}</small>
         </td>
-        <td>
+        <td data-label={extractText(t('admin.purchases.status'))}>
           <span className={'KioskStatus KioskStatus--' + p.status}>{t('lib.status.' + p.status)}</span>
           {p.mode === 'sandbox' ? <span className="KioskTag">{t('admin.purchases.test')}</span> : null}
         </td>
-        <td>{p.provider === 'grant' ? t('admin.purchases.granted') : priceLabel(p)}</td>
-        <td>{p.periodEnd ? date(p.periodEnd) : t('admin.purchases.forever')}</td>
+        <td data-label={extractText(t('admin.purchases.terms'))}>{p.provider === 'grant' ? t('admin.purchases.granted') : priceLabel(p)}</td>
+        <td data-label={extractText(t('admin.purchases.until'))}>{p.periodEnd ? date(p.periodEnd) : t('admin.purchases.forever')}</td>
         <td className="KioskTable-actions">
           {p.canCancel ? (
             <Button className="Button Button--link" loading={this.busy === p.number + 'cancel'} onclick={() => act('cancel')}>
@@ -492,8 +519,65 @@ export default class KioskPage extends ExtensionPage {
               {t('admin.purchases.refund')}
             </Button>
           ) : null}
+          {p.canDelete ? (
+            <Button
+              className="Button Button--link KioskTable-delete"
+              loading={this.busy === p.number + 'delete'}
+              onclick={() => this.deletePurchases([p.id], p)}
+            >
+              {t('admin.purchases.delete')}
+            </Button>
+          ) : null}
         </td>
       </tr>
+    );
+  }
+
+  /** The header box: ticks (or clears) every deletable row on the page. */
+  pickAll(): Mithril.Children {
+    const ids = (this.purchases || []).filter((p) => p.canDelete).map((p) => p.id);
+    if (!ids.length) return null;
+
+    return (
+      <input
+        type="checkbox"
+        checked={ids.every((id) => this.picked.has(id))}
+        aria-label={extractText(t('admin.purchases.select_all'))}
+        title={extractText(t('admin.purchases.delete_help'))}
+        onchange={(e: Event) => {
+          const on = (e.target as HTMLInputElement).checked;
+          ids.forEach((id) => (on ? this.picked.add(id) : this.picked.delete(id)));
+        }}
+      />
+    );
+  }
+
+  /** Delete unfinished or refunded purchases (the server refuses any other). */
+  deletePurchases(ids: number[], one?: Purchase) {
+    const question = one
+      ? t('admin.purchases.confirm_delete', { name: one.user?.displayName || '—', product: one.productName, number: one.number })
+      : t('admin.purchases.confirm_delete_many', { count: ids.length });
+    if (!ids.length || !confirm(extractText(question))) return;
+
+    this.busy = one ? one.number + 'delete' : 'delete';
+    api.deletePurchases(ids).then(
+      ({ data }) => {
+        const gone = new Set(data.deleted);
+        this.purchases = (this.purchases || []).filter((p) => !gone.has(p.id));
+        ids.forEach((id) => this.picked.delete(id));
+        this.busy = null;
+        const missed = ids.length - gone.size;
+        if (missed > 0) {
+          app.alerts.show({ type: 'error' }, t('admin.purchases.not_deleted', { count: missed }));
+          this.loadPurchases();
+        }
+        this.loadOverview();
+        m.redraw();
+      },
+      () => {
+        this.busy = null;
+        m.redraw();
+      }
     );
   }
 

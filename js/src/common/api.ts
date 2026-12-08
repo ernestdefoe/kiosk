@@ -84,6 +84,8 @@ export interface Purchase {
   createdAt: string;
   paidAt: string | null;
   canCancel: boolean;
+  /** Admin only: unfinished or refunded, so it may be deleted. */
+  canDelete?: boolean;
   priceId: number | null;
   /** owner: theirs; giver: a gift they gave; seat: a team seat they were given. */
   role: 'owner' | 'giver' | 'seat';

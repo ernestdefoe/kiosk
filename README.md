@@ -39,7 +39,7 @@ A price can also be a **team plan**: give it more than one seat, and the buyer h
 - **Coupons**: a percent or an amount off, for every product or some, with a use limit and an end date. A one-time purchase can be made free; a subscription can't.
 - **Gifts**: buy a one-time or set-time product for another member by username.
 - **Plan switching**: Stripe switches at once and settles the difference on the next bill; PayPal asks the buyer to approve, and the next bill is at the new price.
-- **An admin page** with a setup checklist, sales numbers, products (drag to order), purchases (grant, cancel, end, refund), coupons, payment providers, a log of every notification the providers sent (with Run again), and settings.
+- **An admin page** with a setup checklist, sales numbers, products (drag to order), purchases (grant, cancel, end, refund, and delete unfinished or refunded ones, one at a time or in bulk), coupons, payment providers, a log of every notification the providers sent (with Run again), and settings.
 - **Sell this** buttons on the group, tag and other extensions' edit screens.
 - **Bank transfer**: buyers pay from their own bank and the order waits until you mark it paid (see below).
 - **Receipts and reminders** in the bell and by email: purchase complete, a gift, a seat, a renewal coming up, a failed payment, access ended, how to pay a bank transfer.

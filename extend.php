@@ -199,6 +199,7 @@ return [
         ->post('/kiosk/admin/purchases/{id:[0-9]+}/cancel', 'kiosk.admin.purchases.cancel', Api\Admin\PurchasesController::class)
         ->post('/kiosk/admin/purchases/{id:[0-9]+}/end', 'kiosk.admin.purchases.end', Api\Admin\PurchasesController::class)
         ->post('/kiosk/admin/purchases/{id:[0-9]+}/refund', 'kiosk.admin.purchases.refund', Api\Admin\PurchasesController::class)
+        ->post('/kiosk/admin/purchases/delete', 'kiosk.admin.purchases.delete', Api\Admin\PurchasesController::class)
         ->post('/kiosk/admin/grants', 'kiosk.admin.grants', Api\Admin\PurchasesController::class)
         ->get('/kiosk/admin/webhooks', 'kiosk.admin.webhooks', Api\Admin\WebhooksController::class)
         ->post('/kiosk/admin/webhooks/{id:[0-9]+}/replay', 'kiosk.admin.webhooks.replay', Api\Admin\WebhooksController::class)

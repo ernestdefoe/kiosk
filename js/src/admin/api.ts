@@ -70,6 +70,7 @@ export const purchases = (params: Record<string, unknown>) =>
   call<{ data: Purchase[]; meta: { next: number | null } }>('GET', '/admin/purchases', undefined, params);
 export const purchaseAction = (id: number, action: 'cancel' | 'end' | 'refund') =>
   call<{ data: Purchase }>('POST', `/admin/purchases/${id}/${action}`);
+export const deletePurchases = (ids: number[]) => call<{ data: { deleted: number[] } }>('POST', '/admin/purchases/delete', { ids });
 export const grant = (data: { user: string; productId: number; days: number; note?: string }) =>
   call<{ data: Purchase }>('POST', '/admin/grants', data);
 export const webhooks = (failed = false) => call<{ data: WebhookRow[] }>('GET', '/admin/webhooks', undefined, failed ? { failed: '1' } : undefined);

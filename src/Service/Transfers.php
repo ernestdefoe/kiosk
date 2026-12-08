@@ -141,6 +141,21 @@ class Transfers
      */
     public function cancel(Purchase $purchase, bool $lapsed = false): bool
     {
+        if (! $this->discard($purchase)) {
+            return false;
+        }
+
+        $this->tell($purchase, $lapsed ? 'transfer_expired' : 'transfer_canceled');
+
+        return true;
+    }
+
+    /**
+     * Call the order off without telling anyone (the admin is deleting it):
+     * its stock, coupon use and proof go back. False if it wasn't waiting.
+     */
+    public function discard(Purchase $purchase): bool
+    {
         if (! Purchase::query()->whereKey($purchase->id)->where('status', Purchase::AWAITING)->update(['status' => Purchase::EXPIRED, 'updated_at' => Carbon::now()])) {
             return false;
         }
@@ -149,7 +164,6 @@ class Transfers
         $this->release($purchase);
         Coupon::release($purchase->coupon_code);
         $this->dropProof($purchase);
-        $this->tell($purchase, $lapsed ? 'transfer_expired' : 'transfer_canceled');
 
         return true;
     }
@@ -243,7 +257,7 @@ class Transfers
         Product::query()->whereKey($purchase->product_id)->where('reserved_count', '>', 0)->decrement('reserved_count');
     }
 
-    private function dropProof(Purchase $purchase): void
+    public function dropProof(Purchase $purchase): void
     {
         if ($purchase->proof_path) {
             $this->disk()->delete($purchase->proof_path);

@@ -151,6 +151,7 @@ class Presenter
             'createdAt' => $p->created_at?->toIso8601String(),
             'paidAt' => $p->paid_at?->toIso8601String(),
             'canCancel' => $p->isRecurring() && $p->status === Purchase::ACTIVE && $p->provider !== Purchase::GRANT,
+            'canDelete' => $admin && Deletions::deletable($p),
             // Waiting for a bank transfer: how to pay, for the payer; the reference and proof, for the admin.
             'transfer' => $p->status === Purchase::AWAITING && ($admin || ($viewer && $p->payerId() === (int) $viewer->id))
                 ? $this->transfer($p, ! $admin)

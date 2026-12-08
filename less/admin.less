@@ -311,6 +311,22 @@ button.KioskTemplate {
     white-space: nowrap;
     text-align: right;
   }
+  // The tick box for deleting: narrow, centred on the row's first line.
+  .KioskTable-pick {
+    width: 1%;
+    padding-right: 0;
+
+    input {
+      margin: 3px 0 0;
+      cursor: pointer;
+    }
+  }
+  tr.is-picked td {
+    background: var(--control-bg);
+  }
+  .Button.KioskTable-delete {
+    color: var(--error-color, #d83e3e);
+  }
 }
 
 .KioskProvider {
@@ -751,7 +767,8 @@ code.KioskTransfers-reference {
 
 // Phones: each order waiting is a card, its buttons in reach (no sideways table).
 @media (max-width: 767px) {
-  .KioskTransfers .KioskTable {
+  .KioskTransfers .KioskTable,
+  .KioskPurchases .KioskTable {
     thead {
       display: none;
     }
@@ -777,8 +794,22 @@ code.KioskTransfers-reference {
       padding-top: 8px;
     }
   }
-  .KioskTransfers .KioskTableWrap {
+  .KioskTransfers .KioskTableWrap,
+  .KioskTableWrap.KioskPurchases {
     overflow: visible;
+  }
+  // The delete tick box sits beside the member's name, not on a line of its own.
+  .KioskPurchases .KioskTable td.KioskTable-pick {
+    float: left;
+    width: auto;
+    padding: 2px 10px 0 0;
+
+    &:empty {
+      display: none;
+    }
+  }
+  .KioskPurchases .KioskTable .KioskTable-actions {
+    text-align: left;
   }
 }
 

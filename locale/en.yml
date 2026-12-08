@@ -610,6 +610,14 @@ ernestdefoe-kiosk:
       confirm_cancel: "Stop {name}'s {product} from renewing? They keep access until the end of the period they paid for."
       confirm_end: "End {name}'s access to {product} now? If it renews, it's canceled too."
       confirm_refund: "Refund {name}'s latest payment for {product} and end their access now?"
+      delete: Delete
+      select: "Select {product}"
+      select_all: Select every purchase that can be deleted
+      delete_selected: "{count, plural, one {Delete # selected} other {Delete # selected}}"
+      delete_help: Unfinished and refunded purchases can be deleted. Paid ones never can.
+      confirm_delete: "Delete {name}'s {product} purchase ({number})? This can't be undone."
+      confirm_delete_many: "{count, plural, one {Delete # purchase?} other {Delete # purchases?}} This can't be undone."
+      not_deleted: "{count, plural, one {# purchase wasn't deleted: it was paid or changed in the meantime.} other {# purchases weren't deleted: they were paid or changed in the meantime.}}"
     grant:
       title: Give a product
       user: Member
