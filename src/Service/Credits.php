@@ -61,13 +61,14 @@ class Credits
      */
     public function holding(User $actor, string $kind, array $tagIds): array
     {
-        if ($actor->isGuest() || ! array_intersect($this->access->ids($actor, $kind), $tagIds)) {
+        $userId = Access::memberId($actor);
+        if ($userId === null || ! array_intersect($this->access->ids($actor, $kind), $tagIds)) {
             return [];
         }
 
         $out = [];
         foreach (Entitlement::query()->live()
-            ->where('kiosk_entitlements.user_id', $actor->id)
+            ->where('kiosk_entitlements.user_id', $userId)
             ->where('kiosk_entitlements.type', $kind)
             ->whereIn('kiosk_entitlements.target_id', $tagIds)
             ->join('kiosk_purchases', 'kiosk_purchases.id', '=', 'kiosk_entitlements.purchase_id')
@@ -141,8 +142,13 @@ class Credits
      */
     public function spend(User $actor, string $kind, array $tagIds): bool
     {
+        $userId = Access::memberId($actor);
+        if ($userId === null) {
+            return false;
+        }
+
         $live = Entitlement::query()->live()
-            ->where('kiosk_entitlements.user_id', $actor->id)
+            ->where('kiosk_entitlements.user_id', $userId)
             ->where('kiosk_entitlements.type', $kind)
             ->whereIn('kiosk_entitlements.target_id', $tagIds)
             ->join('kiosk_purchases', 'kiosk_purchases.id', '=', 'kiosk_entitlements.purchase_id')
@@ -166,7 +172,7 @@ class Credits
 
         $spent = Entitlement::query()->whereKey($credit->id)->whereNull('closed_at')
             ->update(['ends_at' => Carbon::now(), 'closed_at' => Carbon::now()]);
-        $this->access->forget($actor->id);
+        $this->access->forget($userId);
 
         return (bool) $spent;
     }

@@ -142,7 +142,7 @@ class Gate
             return false;
         }
         // People always read what they wrote.
-        if ($authorId !== null && ! $actor->isGuest() && $authorId === (int) $actor->id) {
+        if ($authorId !== null && $authorId === Access::memberId($actor)) {
             return false;
         }
         if (in_array($discussionId, $this->lockedDiscussionIds($actor), true)) {

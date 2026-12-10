@@ -36,11 +36,12 @@ class Access
 
     public function has(User $user, string $type, int $targetId): bool
     {
-        if ($user->isGuest()) {
+        $userId = self::memberId($user);
+        if ($userId === null) {
             return false;
         }
 
-        foreach ($this->snapshot($user)['held'] as [$t, $id]) {
+        foreach ($this->snapshot($userId)['held'] as [$t, $id]) {
             if ($t === $type && $id === $targetId) {
                 return true;
             }
@@ -57,12 +58,13 @@ class Access
      */
     public function ids(User $user, string $type): array
     {
-        if ($user->isGuest()) {
+        $userId = self::memberId($user);
+        if ($userId === null) {
             return [];
         }
 
         $ids = [];
-        foreach ($this->snapshot($user)['held'] as [$t, $id]) {
+        foreach ($this->snapshot($userId)['held'] as [$t, $id]) {
             if ($t === $type) {
                 $ids[] = $id;
             }
@@ -88,11 +90,12 @@ class Access
     public function permissionGroups(User $user, array $groupIds): array
     {
         // An unconfirmed account is no more than a guest to Flarum, and so to Kiosk.
-        if ($user->isGuest() || ! $user->is_email_confirmed) {
+        $userId = self::memberId($user);
+        if ($userId === null || ! $user->is_email_confirmed) {
             return $groupIds;
         }
 
-        $snap = $this->snapshot($user);
+        $snap = $this->snapshot($userId);
         $live = [];
         $tagGroups = null;
 
@@ -113,8 +116,12 @@ class Access
     }
 
     /** Drop what is remembered for this member: call after any write that concerns them. */
-    public function forget(int $userId): void
+    public function forget(?int $userId): void
     {
+        if ($userId === null) {
+            return;
+        }
+
         unset($this->memo[$userId]);
         $this->cache->forget($this->key($userId));
     }
@@ -142,25 +149,36 @@ class Access
         );
     }
 
-    /** @return array{held: list<array{0: string, 1: int}>, granted: list<int>} */
-    private function snapshot(User $user): array
+    /**
+     * The member's id, or null for anyone who holds nothing: a guest, and an
+     * account that is still being created. Other extensions ask about that one
+     * too (fof/anti-spam checks can() on a member while they sign up), and it
+     * has no id yet.
+     */
+    public static function memberId(User $user): ?int
     {
-        if (isset($this->memo[$user->id])) {
-            return $this->memo[$user->id];
+        return $user->isGuest() || $user->id === null ? null : (int) $user->id;
+    }
+
+    /** @return array{held: list<array{0: string, 1: int}>, granted: list<int>} */
+    private function snapshot(int $userId): array
+    {
+        if (isset($this->memo[$userId])) {
+            return $this->memo[$userId];
         }
 
-        $cached = $this->cache->get($this->key($user->id));
+        $cached = $this->cache->get($this->key($userId));
 
         if (is_array($cached) && isset($cached['held'], $cached['granted'])) {
-            return $this->memo[$user->id] = $cached;
+            return $this->memo[$userId] = $cached;
         }
 
         $now = Carbon::now();
 
-        $rows = Entitlement::query()->live($now)->where('user_id', $user->id)
+        $rows = Entitlement::query()->live($now)->where('user_id', $userId)
             ->toBase()->get(['type', 'target_id', 'ends_at']);
 
-        $granted = $this->db->table('kiosk_group_grants')->where('user_id', $user->id)->pluck('group_id')->map(fn ($v) => (int) $v)->all();
+        $granted = $this->db->table('kiosk_group_grants')->where('user_id', $userId)->pluck('group_id')->map(fn ($v) => (int) $v)->all();
 
         $held = [];
         $ttl = self::TTL;
@@ -175,9 +193,9 @@ class Access
         }
 
         $snap = ['held' => $held, 'granted' => $granted];
-        $this->cache->put($this->key($user->id), $snap, $ttl);
+        $this->cache->put($this->key($userId), $snap, $ttl);
 
-        return $this->memo[$user->id] = $snap;
+        return $this->memo[$userId] = $snap;
     }
 
     private function key(int $userId): string

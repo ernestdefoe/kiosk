@@ -3,6 +3,7 @@
 namespace ErnestDefoe\Kiosk\Model;
 
 use Carbon\Carbon;
+use ErnestDefoe\Kiosk\Service\Access;
 use Flarum\Database\AbstractModel;
 use Flarum\User\User;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -113,6 +114,10 @@ class Product extends AbstractModel
      */
     public function heldBy(User $user): ?string
     {
+        if (Access::memberId($user) === null) {
+            return null;
+        }
+
         $held = Purchase::query()->where('user_id', $user->id)->where('product_id', $this->id)
             ->where(fn ($q) => $q->where('status', Purchase::AWAITING)
                 ->orWhere(fn ($live) => $live->where('status', Purchase::ACTIVE)

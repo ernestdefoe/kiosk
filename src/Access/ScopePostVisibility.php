@@ -2,6 +2,7 @@
 
 namespace ErnestDefoe\Kiosk\Access;
 
+use ErnestDefoe\Kiosk\Service\Access;
 use ErnestDefoe\Kiosk\Service\Gate;
 use Flarum\User\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -30,13 +31,15 @@ class ScopePostVisibility
 
         $searching = $this->gate->searching;
 
-        $query->where(function (Builder $q) use ($actor, $tags, $discussions, $searching) {
+        $userId = Access::memberId($actor);
+
+        $query->where(function (Builder $q) use ($userId, $tags, $discussions, $searching) {
             // The first post shows as a teaser, but isn't searched (Gate::$searching).
             if (! $searching) {
                 $q->orWhere('posts.number', 1);
             }
-            if (! $actor->isGuest()) {
-                $q->orWhere('posts.user_id', $actor->id);
+            if ($userId !== null) {
+                $q->orWhere('posts.user_id', $userId);
             }
             $q->orWhere(function (Builder $open) use ($tags, $discussions) {
                 if ($discussions) {
