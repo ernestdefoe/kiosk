@@ -23,9 +23,9 @@ ENV DEBIAN_FRONTEND=noninteractive \
 # The base image already has PDO SQLite, mbstring, dom, fileinfo, openssl and tokenizer.
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates git unzip curl jq procps sqlite3 \
-      libfreetype6-dev libjpeg62-turbo-dev libpng-dev libwebp-dev libzip-dev libicu-dev \
+      libfreetype6-dev libjpeg62-turbo-dev libpng-dev libwebp-dev libzip-dev libicu-dev libxslt1-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install -j"$(nproc)" gd zip intl exif bcmath pcntl \
+    && docker-php-ext-install -j"$(nproc)" gd zip intl exif bcmath pcntl xsl \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
@@ -41,7 +41,9 @@ WORKDIR /src
 COPY .oss-scanner/bin/ /usr/local/bin/
 RUN chmod +x /usr/local/bin/ext-test /usr/local/bin/forum-start /usr/local/bin/forum-stop /usr/local/bin/forum-seed
 
-RUN composer install --no-progress && composer clear-cache
+# Composer downloads from GitHub, which sometimes answers 502/504 for a minute: try up to three times.
+RUN (composer install --no-progress || (sleep 30; composer install --no-progress) || (sleep 60; composer install --no-progress)) \
+    && composer clear-cache
 
 # The forum: the skeleton, this checkout as a path repository, installed on SQLite and the extension enabled.
 RUN pkg="$(jq -r .name /src/composer.json)" \
@@ -50,7 +52,8 @@ RUN pkg="$(jq -r .name /src/composer.json)" \
          | .require[$pkg] = "*" | ."minimum-stability" = "dev" | ."prefer-stable" = true' \
          /opt/flarum/composer.json > /tmp/composer.json \
     && mv /tmp/composer.json /opt/flarum/composer.json \
-    && composer install --no-progress --working-dir=/opt/flarum \
+    && (composer install --no-progress --working-dir=/opt/flarum || (sleep 30; composer install --no-progress --working-dir=/opt/flarum) \
+        || (sleep 60; composer install --no-progress --working-dir=/opt/flarum)) \
     && composer clear-cache \
     && mkdir -p /opt/flarum/storage \
     && jq -n '{debug: false, baseUrl: "http://127.0.0.1:8080", \
