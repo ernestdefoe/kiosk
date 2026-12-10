@@ -114,11 +114,12 @@ class Product extends AbstractModel
      */
     public function heldBy(User $user): ?string
     {
-        if (Access::memberId($user) === null) {
+        $userId = Access::memberId($user);
+        if ($userId === null) {
             return null;
         }
 
-        $held = Purchase::query()->where('user_id', $user->id)->where('product_id', $this->id)
+        $held = Purchase::query()->where('user_id', $userId)->where('product_id', $this->id)
             ->where(fn ($q) => $q->where('status', Purchase::AWAITING)
                 ->orWhere(fn ($live) => $live->where('status', Purchase::ACTIVE)
                     ->where(fn ($p) => $p->whereNull('period_end')->orWhere('period_end', '>', Carbon::now()))))
