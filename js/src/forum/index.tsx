@@ -4,7 +4,6 @@ import IndexSidebar from 'flarum/forum/components/IndexSidebar';
 import SessionDropdown from 'flarum/forum/components/SessionDropdown';
 import LinkButton from 'flarum/common/components/LinkButton';
 import { t } from '../common/t';
-import { PurchaseNotification } from './notifications';
 import lockedTags from './lockedTags';
 import teaser from './teaser';
 import tagActions from './tagActions';
@@ -16,18 +15,10 @@ export { default as LockedNotice } from './components/LockedNotice';
 
 /*
  * Everything here runs on every page for every visitor, so it is only the
- * wiring: three routes, a nav link, a dropdown link, the notification and
- * the admin's ads (nothing at all when there are none).
- * The pages are their own chunks, fetched the first time one is opened.
+ * wiring: a nav link, a dropdown link and the admin's ads (nothing at all
+ * when there are none). The routes and the notification are in extend.ts.
  */
 app.initializers.add('ernestdefoe-kiosk', () => {
-  app.routes['kiosk.store'] = { path: '/store', component: () => import('./pages/StorePage') };
-  app.routes['kiosk.purchases'] = { path: '/store/purchases', component: () => import('./pages/PurchasesPage') };
-  app.routes['kiosk.return'] = { path: '/store/return/:number', component: () => import('./pages/ReturnPage') };
-  app.routes['kiosk.selling'] = { path: '/store/selling', component: () => import('./pages/SellingPage') };
-
-  app.notificationComponents.kioskPurchase = PurchaseNotification;
-
   // Harmless without flarum/tags: the list is empty and its TagsPage never loads.
   lockedTags();
   teaser();
