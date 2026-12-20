@@ -23,7 +23,7 @@
 .KioskBadge {
   display: inline-block;
   min-width: 18px;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 0 5px;
   border-radius: 9px;
   background: var(--alert-error-bg, #d83e3e);
@@ -99,7 +99,7 @@ button.KioskTemplate {
   background: var(--body-bg);
   color: var(--text-color);
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 
   .icon {
@@ -267,7 +267,7 @@ button.KioskTemplate {
   font-weight: bold;
   background: var(--body-bg);
   color: var(--muted-color);
-  margin-right: 4px;
+  margin-inline-end: 4px;
 
   &--active {
     background: var(--primary-color);
@@ -293,7 +293,7 @@ button.KioskTemplate {
   td {
     padding: 10px 8px;
     border-bottom: 1px solid var(--control-bg);
-    text-align: left;
+    text-align: start;
     vertical-align: top;
   }
   th {
@@ -309,12 +309,12 @@ button.KioskTemplate {
   }
   .KioskTable-actions {
     white-space: nowrap;
-    text-align: right;
+    text-align: end;
   }
   // The tick box for deleting: narrow, centred on the row's first line.
   .KioskTable-pick {
     width: 1%;
-    padding-right: 0;
+    padding-inline-end: 0;
 
     input {
       margin: 3px 0 0;
@@ -462,8 +462,8 @@ button.KioskTemplate {
     display: block;
     position: absolute;
     top: 100%;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     max-height: 240px;
     overflow-y: auto;
     z-index: 10;
@@ -476,7 +476,7 @@ button.KioskTemplate {
       background: none;
       color: var(--text-color);
       font: inherit;
-      text-align: left;
+      text-align: start;
       cursor: pointer;
 
       &:hover,
@@ -503,7 +503,7 @@ button.KioskTemplate {
     color: var(--muted-color);
   }
   .KioskPriceRow-gap {
-    margin-left: 12px;
+    margin-inline-start: 12px;
   }
   .Select {
     width: auto;
@@ -512,7 +512,7 @@ button.KioskTemplate {
     flex: 1 1 140px;
     color: var(--text-color);
     font-weight: bold;
-    text-align: right;
+    text-align: end;
   }
 }
 
@@ -542,7 +542,7 @@ button.KioskTemplate {
   }
   .KioskSellThis-list {
     margin: 4px 0 10px;
-    padding-left: 18px;
+    padding-inline-start: 18px;
     color: var(--text-color);
   }
 }
@@ -554,7 +554,7 @@ button.KioskTemplate {
 @media (max-width: 767px) {
   .KioskPriceRow .KioskPriceRow-preview {
     flex-basis: 100%;
-    text-align: left;
+    text-align: start;
   }
 }
 
@@ -723,6 +723,10 @@ button.KioskTemplate {
 
     &--pending {
       box-shadow: inset 3px 0 0 var(--primary-color);
+
+      &:dir(rtl) {
+        box-shadow: inset -3px 0 0 var(--primary-color);
+      }
     }
   }
   .KioskSellers-main {
@@ -800,16 +804,17 @@ code.KioskTransfers-reference {
   }
   // The delete tick box sits beside the member's name, not on a line of its own.
   .KioskPurchases .KioskTable td.KioskTable-pick {
-    float: left;
+    float: inline-start;
     width: auto;
-    padding: 2px 10px 0 0;
+    padding-block: 2px 0;
+    padding-inline: 0 10px;
 
     &:empty {
       display: none;
     }
   }
   .KioskPurchases .KioskTable .KioskTable-actions {
-    text-align: left;
+    text-align: start;
   }
 }
 
